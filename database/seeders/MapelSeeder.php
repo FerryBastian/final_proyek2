@@ -15,13 +15,44 @@ class MapelSeeder extends Seeder
     public function run()
     {
         DB::table('mapels')->insert([
-            'nama_mapel' => 'Biologi',
-            'jurusan_id' => 1,
+            'nama_mapel' => 'Bahasa Inggris',
+            'jurusan_id' => 5,
         ]);
 
         DB::table('mapels')->insert([
-            'nama_mapel' => 'Ekonomi',
-            'jurusan_id' => 2,
+            'nama_mapel' => 'Bahasa Indonesia',
+            'jurusan_id' => 5,
         ]);
+
+        DB::table('mapels')->insert([
+            'nama_mapel' => 'Pendidikan Agama dan Budi Pekerti',
+            'jurusan_id' => 5,
+        ]);
+
+        DB::table('mapels')->insert([
+            'nama_mapel' => 'Pendidikan Pancasila',
+            'jurusan_id' => 5,
+        ]);
+        DB::table('mapels')->insert([
+            'nama_mapel' => 'Pendidikan Jasmani, Olahraga dan Kesehatan',
+            'jurusan_id' => 5,
+        ]);
+        DB::table('mapels')->insert([
+            'nama_mapel' => 'Sejarah',
+            'jurusan_id' => 5,
+        ]);
+        DB::table('mapels')->insert([
+            'nama_mapel' => 'Informatika',
+            'jurusan_id' => 5,
+        ]);
+        DB::table('mapels')->insert([
+            'nama_mapel' => 'Dasar-dasar Program Keahlian',
+            'jurusan_id' => 5,
+        ]);
+        DB::table('mapels')->insert([
+            'nama_mapel' => 'Seni Budaya',
+            'jurusan_id' => 5,
+        ]);
+        
     }
 }

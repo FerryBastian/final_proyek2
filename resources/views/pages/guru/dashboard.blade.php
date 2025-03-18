@@ -4,7 +4,7 @@
 @section('content')
 <section class="section">
     <div class="section-header">
-        <h1>Selamat datang pak/bu {{ Auth::user()->name }}</h1>
+        <h1>Selamat datang Pak/Ibu {{ Auth::user()->name }}</h1>
     </div>
 
     <div class="section-body">
@@ -17,7 +17,7 @@
                             <i class="fas fa-book"></i>
                         </div>
                         <h4>Jadwal Mengajar</h4>
-                        <div class="card-description">Berikut list jadwal kelas tempat mengajaar anda</div>
+                        <div class="card-description">Berikut list jadwal kelas tempat mengajar anda</div>
                     </div>
                     <div class="card-body p-0">
                         <div class="tickets-list">

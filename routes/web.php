@@ -10,6 +10,8 @@ use App\Http\Controllers\MateriController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\TugasController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\PengumumanController;
+use App\Http\Controllers\GaleriController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -24,9 +26,28 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', function(){
+    return view('pages.homepage');
+});
+Route::get('/homepage', function(){
+    return view('pages.homepage');
+});
+Route::get('/section2', function () {
+    return view('pages.section2');
+});
+Route::get('/section3', function () {
+    return view('pages.section3');
+});
+Route::get('/section4', function () {
+    return view('pages.section4');
+});
+
+
+Route::get('/login', function () {
+    return view('login');
 })->middleware('auth');
+
+
 
 Auth::routes();
 
@@ -44,7 +65,11 @@ Route::group(['middleware' => ['auth', 'checkRole:guru']], function () {
     Route::resource('materi', MateriController::class);
     Route::resource('tugas', TugasController::class);
     Route::get('/jawaban-download/{id}', [TugasController::class, 'downloadJawaban'])->name('guru.jawaban.download');
-});
+    Route::get('/guru/pengumuman', [PengumumanController::class, 'guru'])->name('guru.pengumuman');
+    Route::get('/pengumuman.download/{id}', [PengumumanController::class, 'downloadPengumuman'])->name('guru.pengumuman.download');
+    Route::get('/guru/galeri', [GaleriController::class, 'guru'])->name('guru.galeri');
+    Route::get('/galeri.download/{id}', [GaleriController::class, 'downloadGaleri'])->name('guru.galeri.download');
+    });
 Route::group(['middleware' => ['auth', 'checkRole:siswa']], function () {
     Route::get('/siswa/dashboard', [HomeController::class, 'siswa'])->name('siswa.dashboard');
     Route::get('/siswa/materi', [MateriController::class, 'siswa'])->name('siswa.materi');
@@ -52,7 +77,12 @@ Route::group(['middleware' => ['auth', 'checkRole:siswa']], function () {
     Route::get('/siswa/tugas', [TugasController::class, 'siswa'])->name('siswa.tugas');
     Route::get('/tugas-download/{id}', [TugasController::class, 'download'])->name('siswa.tugas.download');
     Route::post('/kirim-jawaban', [TugasController::class, 'kirimJawaban'])->name('kirim-jawaban');
-});
+    Route::get('/siswa/pengumuman', [PengumumanController::class, 'siswa'])->name('siswa.pengumuman');
+    Route::get('/pengumuman-download/{id}', [PengumumanController::class, 'downloadPengumuman'])->name('siswa.pengumuman.download');
+    Route::get('/siswa/galeri', [GaleriController::class, 'siswa'])->name('siswa.galeri');
+    Route::get('/galeri-download/{id}', [GaleriController::class, 'downloadGaleri'])->name('siswa.galeri.download');
+    });
+
 Route::group(['middleware' => ['auth', 'checkRole:admin']], function () {
     Route::get('/admin/dashboard', [HomeController::class, 'admin'])->name('admin.dashboard');
     Route::resource('jurusan', JurusanController::class);
@@ -62,4 +92,8 @@ Route::group(['middleware' => ['auth', 'checkRole:admin']], function () {
     Route::resource('siswa', SiswaController::class);
     Route::resource('user', UserController::class);
     Route::resource('jadwal', JadwalController::class);
+    Route::resource('pengumuman', PengumumanController::class);
+    Route::resource('galeri', GaleriController::class);
+
+    
 });

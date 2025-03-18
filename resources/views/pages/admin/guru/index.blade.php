@@ -48,7 +48,7 @@
                                                 <form method="POST" action="{{ route('guru.destroy', $data->id) }}">
                                                     @csrf
                                                     @method('delete')
-                                                    <button class="btn btn-danger btn-sm show_confirm" data-toggle="tooltip" title='Delete' style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
+                                                    <button class="btn btn-danger btn-sm show_confirm" data-toggle="tooltip"  style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
                                                 </form>
                                             </div>
                                         </td>

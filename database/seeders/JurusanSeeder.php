@@ -15,11 +15,20 @@ class JurusanSeeder extends Seeder
     public function run()
     {
         DB::table('jurusans')->insert([
-            'nama_jurusan' => 'IPA',
+            'nama_jurusan' => 'Akuntansi dan Keuangan Lembaga (AKL)',
         ]);
 
         DB::table('jurusans')->insert([
-            'nama_jurusan' => 'IPS',
+            'nama_jurusan' => 'Otomatisasi Tata Kelola Perkantoran (OTKP)',
+        ]);
+        DB::table('jurusans')->insert([
+            'nama_jurusan' => 'Bisnis Daring dan Pemasaran (BDP)',
+        ]);
+        DB::table('jurusans')->insert([
+            'nama_jurusan' => 'Usaha Perjalanan Wisata (UPW)',
+        ]);
+        DB::table('jurusans')->insert([
+            'nama_jurusan' => 'Seluruh Jurusan',
         ]);
     }
 }

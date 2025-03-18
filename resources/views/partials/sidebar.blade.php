@@ -1,7 +1,7 @@
 <div class="main-sidebar">
     <aside id="sidebar-wrapper">
-        <div class="sidebar-brand mt-3">
-            <a href="">{{ config('app.name') }}</a>
+        <div class="sidebar-brand mt-3  ">
+            <p style="font-family: 'Times New Roman', Times, serif; font-weight:bold; font-size:20px ">SMAN 1 PARMAKSIAN</p>
         </div>
         <div class="sidebar-brand sidebar-brand-sm">
             <a href="#">{{ strtoupper(substr(config('app.name'), 0, 2)) }}</a>
@@ -25,17 +25,27 @@
 
             <li class="{{ request()->routeIs('user.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('user.index') }}"><i class="fas fa-user"></i> <span>User</span></a></li>
 
+            <li class="{{ request()->routeIs('pengumuman.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('pengumuman.index') }}"><i class="fas fa-calendar"></i> <span>Pengumuman</span></a></li>
+            
+            <li class="{{ request()->routeIs('galeri.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('galeri.index') }}"><i class="fas fa-calendar"></i> <span>Galeri</span></a></li>
+            
+
+            
+
             @elseif (Auth::check() && Auth::user()->roles == 'guru')
             <li class="{{ request()->routeIs('guru.dashboard.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('guru.dashboard') }}"><i class="fas fa-columns"></i> <span>Dashboard</span></a></li>
             <li class="menu-header">Master Data</li>
             <li class="{{ request()->routeIs('materi.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('materi.index') }}"><i class="fas fa-book"></i> <span>Materi</span></a></li>
             <li class="{{ request()->routeIs('tugas.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('tugas.index') }}"><i class="fas fa-list"></i> <span>Tugas</span></a></li>
-
+            <li class="{{ request()->routeIs('pengumuman.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('guru.pengumuman') }}"><i class="fas fa-list"></i> <span>Pengumuman</span></a></li>
+            <li class="{{ request()->routeIs('galeri.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('guru.galeri') }}"><i class="fas fa-list"></i> <span>Galeri</span></a></li>
+            
             @elseif (Auth::check() && Auth::user()->roles == 'siswa')
             <li class="{{ request()->routeIs('siswa.dashboard.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('siswa.dashboard') }}"><i class="fas fa-columns"></i> <span>Dashboard</span></a></li>
             <li class="{{ request()->routeIs('materi.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('siswa.materi') }}"><i class="fas fa-book"></i> <span>Materi</span></a></li>
             <li class="{{ request()->routeIs('tugas.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('siswa.tugas') }}"><i class="fas fa-list"></i> <span>Tugas</span></a></li>
-
+            <li class="{{ request()->routeIs('pengumuman.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('siswa.pengumuman') }}"><i class="fas fa-list"></i> <span>Pengumuman</span></a></li>
+            <li class="{{ request()->routeIs('galeri.*') ? 'active' : '' }}"><a class="nav-link" href="{{ route('siswa.galeri') }}"><i class="fas fa-list"></i> <span>Galeri</span></a></li> 
             @endif
 
         </ul>

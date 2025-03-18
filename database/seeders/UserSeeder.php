@@ -30,33 +30,63 @@ class UserSeeder extends Seeder
         ]);
 
         DB::table('users')->insert([
-            'name' => 'Budi Santoso',
-            'email' => 'budi@mail.com',
-            'password' => Hash::make('budi123'),
+            'name' => 'Hendra Gunawan Parulian, S.Pd., M.Pd',
+            'email' => 'hendra@mail.com',
+            'password' => Hash::make('hendra123'),
             'roles' => 'guru',
-            'nip' => '1234567890',
+            'nip' => '198206212006041007',
         ]);
 
         DB::table('users')->insert([
-            'name' => 'Gunawan Efendi',
-            'email' => 'gunawan@mail.com',
-            'password' => Hash::make('gunawan123'),
+            'name' => 'Maria Goretti S. Pd',
+            'email' => 'maria@mail.com',
+            'password' => Hash::make('maria123'),
             'roles' => 'guru',
-            'nip' => '0987654321',
+            'nip' => '196502061989032003',
         ]);
+        DB::table('users')->insert([
+            'name' => 'Norma Siagian, S.Pd',
+            'email' => 'norma@mail.com',
+            'password' => Hash::make('norma123'),
+            'roles' => 'guru',
+            'nip' => '196607121990032001',
+        ]);
+        DB::table('users')->insert([
+            'name' => 'Saut T.T. Sigalingging, S.Pd',
+            'email' => 'saut@mail.com',
+            'password' => Hash::make('saut123'),
+            'roles' => 'guru',
+            'nip' => '196404181990031006',
+        ]);
+        DB::table('users')->insert([
+            'name' => 'Fince Panjaitan, S.Pd., M.Si',
+            'email' => 'fince@mail.com',
+            'password' => Hash::make('fince123'),
+            'roles' => 'guru',
+            'nip' => '196608071991032004',
+        ]);
+        DB::table('users')->insert([
+            'name' => 'Derimse Tumanggor, S.Pd',
+            'email' => 'derimse@mail.com',
+            'password' => Hash::make('123'),
+            'roles' => 'guru',
+            'nip' => '196704151992032010',
+        ]);
+        
 
+       
         DB::table('users')->insert([
             'name' => 'Kevin Hartanto',
-            'email' => 'kevin@mail.com',
-            'password' => Hash::make('kevin123'),
+            'email' => 'siswa1@mail.com',
+            'password' => Hash::make('siswa123'),
             'roles' => 'siswa',
             'nis' => '123454321',
         ]);
 
         DB::table('users')->insert([
             'name' => 'Siska Saraswati',
-            'email' => 'siska@mail.com',
-            'password' => Hash::make('siska123'),
+            'email' => 'siswa2@mail.com',
+            'password' => Hash::make('siswa123'),
             'roles' => 'siswa',
             'nis' => '543212345',
         ]);
