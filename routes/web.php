@@ -14,6 +14,7 @@ use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\GaleriController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GuestController;
 
 /*
 |--------------------------------------------------------------------------
@@ -94,6 +95,10 @@ Route::group(['middleware' => ['auth', 'checkRole:admin']], function () {
     Route::resource('jadwal', JadwalController::class);
     Route::resource('pengumuman', PengumumanController::class);
     Route::resource('galeri', GaleriController::class);
-
-    
+   
+   
 });
+ // Menambahkan route untuk guest
+ Route::get('/guest/home', [GuestController::class, 'index'])->name('pages.guest.index');
+    
+    
