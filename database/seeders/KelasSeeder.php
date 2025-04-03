@@ -25,15 +25,15 @@ class KelasSeeder extends Seeder
             'jurusan_id' => 2,
             'guru_id' => 2,
         ]);
-        DB::table('kelas')->insert([
-            'nama_kelas' => 'X UPW 1',
-            'jurusan_id' => 3,
-            'guru_id' => 3,
-        ]);
-        DB::table('kelas')->insert([
-            'nama_kelas' => 'X BDP 1',
-            'jurusan_id' => 4,
-            'guru_id' => 4,
-        ]);
+        // DB::table('kelas')->insert([
+        //     'nama_kelas' => 'X UPW 1',
+        //     'jurusan_id' => 3,
+        //     'guru_id' => 3,
+        // ]);
+        // DB::table('kelas')->insert([
+        //     'nama_kelas' => 'X BDP 1',
+        //     'jurusan_id' => 4,
+        //     'guru_id' => 4,
+        // ]);
     }
 }

@@ -15,6 +15,8 @@ use App\Http\Controllers\GaleriController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GuestController;
+use App\Http\Controllers\HeroController;
+use App\Http\Controllers\NewsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,10 +29,16 @@ use App\Http\Controllers\GuestController;
 |
 */
 
-Route::get('/', function(){
+
+// Route::get('{any}', function () {
+//     return file_get_contents(public_path('index.html'));
+// })->where('any', '.*');
+
+
+Route::get('/', function () {
     return view('pages.homepage');
 });
-Route::get('/homepage', function(){
+Route::get('/homepage', function () {
     return view('pages.homepage');
 });
 Route::get('/section2', function () {
@@ -70,7 +78,7 @@ Route::group(['middleware' => ['auth', 'checkRole:guru']], function () {
     Route::get('/pengumuman.download/{id}', [PengumumanController::class, 'downloadPengumuman'])->name('guru.pengumuman.download');
     Route::get('/guru/galeri', [GaleriController::class, 'guru'])->name('guru.galeri');
     Route::get('/galeri.download/{id}', [GaleriController::class, 'downloadGaleri'])->name('guru.galeri.download');
-    });
+});
 Route::group(['middleware' => ['auth', 'checkRole:siswa']], function () {
     Route::get('/siswa/dashboard', [HomeController::class, 'siswa'])->name('siswa.dashboard');
     Route::get('/siswa/materi', [MateriController::class, 'siswa'])->name('siswa.materi');
@@ -82,7 +90,7 @@ Route::group(['middleware' => ['auth', 'checkRole:siswa']], function () {
     Route::get('/pengumuman-download/{id}', [PengumumanController::class, 'downloadPengumuman'])->name('siswa.pengumuman.download');
     Route::get('/siswa/galeri', [GaleriController::class, 'siswa'])->name('siswa.galeri');
     Route::get('/galeri-download/{id}', [GaleriController::class, 'downloadGaleri'])->name('siswa.galeri.download');
-    });
+});
 
 Route::group(['middleware' => ['auth', 'checkRole:admin']], function () {
     Route::get('/admin/dashboard', [HomeController::class, 'admin'])->name('admin.dashboard');
@@ -95,10 +103,31 @@ Route::group(['middleware' => ['auth', 'checkRole:admin']], function () {
     Route::resource('jadwal', JadwalController::class);
     Route::resource('pengumuman', PengumumanController::class);
     Route::resource('galeri', GaleriController::class);
-   
-   
 });
- // Menambahkan route untuk guest
- Route::get('/guest/home', [GuestController::class, 'index'])->name('pages.guest.index');
-    
-    
+// Menambahkan route untuk guest
+Route::get('/guest/home', [GuestController::class, 'home'])->name('pages.guest.home.index');
+Route::get('/guest/tentang', [GuestController::class, 'tentang'])->name('pages.guest.tentang.index');
+Route::get('/guest/galeri', [GuestController::class, 'galeri'])->name('pages.guest.galeri.index');
+Route::get('/guest/fasilitas', [GuestController::class, 'fasilitas'])->name('pages.guest.fasilitas.index');
+Route::get('/guest/contact', [GuestController::class, 'contact'])->name('pages.guest.contact.index');
+Route::get('/guest/alumni', [GuestController::class, 'alumni   '])->name('pages.guest.alumni.index');
+
+Route::get('/guest/home/create', function () {
+    return view('pages.admin.guest.home.createHero');
+})->name('home.createHero');
+
+Route::get('/guest/home/createNews', function () {
+    return view('pages.admin.guest.home.createNews');
+})->name('home.createNews');
+
+
+Route::post('/home/storeHero', [HeroController::class, 'store'])->name('home.storeHero');
+Route::post('/home/store', [NewsController::class, 'store'])->name('home.store');
+
+
+
+
+
+
+
+

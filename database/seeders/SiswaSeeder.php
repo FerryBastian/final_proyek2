@@ -15,19 +15,19 @@ class SiswaSeeder extends Seeder
     public function run()
     {
         DB::table('siswas')->insert([
-            'nama' => 'Kevin Hartanto',
-            'nis' => '123454321',
+            'nama' => 'Rizky Apryadi',
+            'nis' => '52790516',
             'kelas_id' => 1,
-            'telp' => '081234567890',
-            'alamat' => 'Jl. Kevin Hartanto',
+            'telp' => '082272139162',
+            'alamat' => 'Soposurung',
         ]);
 
         DB::table('siswas')->insert([
-            'nama' => 'Siska Saraswati',
-            'nis' => '543212345',
+            'nama' => 'Ferry B Siagian',
+            'nis' => '52790517',
             'kelas_id' => 2,
             'telp' => '089876543210',
-            'alamat' => 'Jl. Siska Saraswati',
+            'alamat' => 'Bondol',
         ]);
     }
 }

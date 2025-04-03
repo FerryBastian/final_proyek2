@@ -25,31 +25,31 @@ class GuruSeeder extends Seeder
         DB::table('gurus')->insert([
             'nama' => 'Maria Goretti S. Pd',
             'nip' => '196502061989032003',
-            'mapel_id' => 3,
+            'mapel_id' => 2,
             'no_telp' => '089876543210',
             'alamat' => 'Jl. Gunawan Efendi',
         ]);
-        DB::table('gurus')->insert([
-            'nama' => 'Saut T.T. Sigalingging, S.Pd',
-            'nip' => '196404181990031006',
-            'mapel_id' => 7,
-            'no_telp' => '089876543210',
-            'alamat' => 'Jl. Gunawan Efendi',
-        ]);
-        DB::table('gurus')->insert([
-            'nama' => 'Fince Panjaitan, S.Pd., M.Si',
-            'nip' => '196608071991032004',
-            'mapel_id' => 4,
-            'no_telp' => '089876543210',
-            'alamat' => 'Jl. Gunawan Efendi',
-        ]);
-        DB::table('gurus')->insert([
-            'nama' => 'Derimse Tumanggor, S.Pd',
-            'nip' => '196704151992032010',
-            'mapel_id' => 3,
-            'no_telp' => '089876543210',
-            'alamat' => 'Jl. Gunawan Efendi',
-        ]);
+        // DB::table('gurus')->insert([
+        //     'nama' => 'Saut T.T. Sigalingging, S.Pd',
+        //     'nip' => '196404181990031006',
+        //     'mapel_id' => 7,
+        //     'no_telp' => '089876543210',
+        //     'alamat' => 'Jl. Gunawan Efendi',
+        // ]);
+        // DB::table('gurus')->insert([
+        //     'nama' => 'Fince Panjaitan, S.Pd., M.Si',
+        //     'nip' => '196608071991032004',
+        //     'mapel_id' => 4,
+        //     'no_telp' => '089876543210',
+        //     'alamat' => 'Jl. Gunawan Efendi',
+        // ]);
+        // DB::table('gurus')->insert([
+        //     'nama' => 'Derimse Tumanggor, S.Pd',
+        //     'nip' => '196704151992032010',
+        //     'mapel_id' => 3,
+        //     'no_telp' => '089876543210',
+        //     'alamat' => 'Jl. Gunawan Efendi',
+        // ]);
         
 
     }

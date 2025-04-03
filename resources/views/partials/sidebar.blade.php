@@ -61,13 +61,13 @@
             
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fas fa-"></i> <span>Guest</span>
+                    <i class="fas fa-calendar"></i> <span>Guest</span>
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    <li><a class="dropdown-item" href="{{ route('pages.guest.index') }}">G-Home</a></li>
-                    <li><a class="dropdown-item" href="{{ route('pages.guest.index') }}">G-Tentang</a></li>
-                    <li><a class="dropdown-item" href="{{ route('pages.guest.index') }}">G-Fasilitas</a></li>
-                    <li><a class="dropdown-item" href="{{ route('pages.guest.index') }}">G-Galeri</a></li>
+                    <li><a class="dropdown-item" href="{{ route('pages.guest.home.index') }}">G-Home</a></li>
+                    <li><a class="dropdown-item" href="{{ route('pages.guest.tentang.index') }}">G-Tentang</a></li>
+                    <li><a class="dropdown-item" href="{{ route('pages.guest.fasilitas.index') }}">G-Fasilitas</a></li>
+                    <li><a class="dropdown-item" href="{{ route('pages.guest.galeri.index') }}">G-Galeri</a></li>
                     {{-- <li><a class="dropdown-item" href="{{ route('pages.guest.index') }}">G-Alumni</a></li> --}}
                 </ul>
             </li>

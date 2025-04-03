@@ -44,51 +44,51 @@ class UserSeeder extends Seeder
             'roles' => 'guru',
             'nip' => '196502061989032003',
         ]);
-        DB::table('users')->insert([
-            'name' => 'Norma Siagian, S.Pd',
-            'email' => 'norma@mail.com',
-            'password' => Hash::make('norma123'),
-            'roles' => 'guru',
-            'nip' => '196607121990032001',
-        ]);
-        DB::table('users')->insert([
-            'name' => 'Saut T.T. Sigalingging, S.Pd',
-            'email' => 'saut@mail.com',
-            'password' => Hash::make('saut123'),
-            'roles' => 'guru',
-            'nip' => '196404181990031006',
-        ]);
-        DB::table('users')->insert([
-            'name' => 'Fince Panjaitan, S.Pd., M.Si',
-            'email' => 'fince@mail.com',
-            'password' => Hash::make('fince123'),
-            'roles' => 'guru',
-            'nip' => '196608071991032004',
-        ]);
-        DB::table('users')->insert([
-            'name' => 'Derimse Tumanggor, S.Pd',
-            'email' => 'derimse@mail.com',
-            'password' => Hash::make('123'),
-            'roles' => 'guru',
-            'nip' => '196704151992032010',
-        ]);
+        // DB::table('users')->insert([
+        //     'name' => 'Norma Siagian, S.Pd',
+        //     'email' => 'norma@mail.com',
+        //     'password' => Hash::make('norma123'),
+        //     'roles' => 'guru',
+        //     'nip' => '196607121990032001',
+        // ]);
+        // DB::table('users')->insert([
+        //     'name' => 'Saut T.T. Sigalingging, S.Pd',
+        //     'email' => 'saut@mail.com',
+        //     'password' => Hash::make('saut123'),
+        //     'roles' => 'guru',
+        //     'nip' => '196404181990031006',
+        // ]);
+        // DB::table('users')->insert([
+        //     'name' => 'Fince Panjaitan, S.Pd., M.Si',
+        //     'email' => 'fince@mail.com',
+        //     'password' => Hash::make('fince123'),
+        //     'roles' => 'guru',
+        //     'nip' => '196608071991032004',
+        // ]);
+        // DB::table('users')->insert([
+        //     'name' => 'Derimse Tumanggor, S.Pd',
+        //     'email' => 'derimse@mail.com',
+        //     'password' => Hash::make('123'),
+        //     'roles' => 'guru',
+        //     'nip' => '196704151992032010',
+        // ]);
         
 
        
         DB::table('users')->insert([
-            'name' => 'Kevin Hartanto',
-            'email' => 'siswa1@mail.com',
+            'name' => 'Rizky Apryadi',
+            'email' => 'riskiapriadi42@gmail.com',
             'password' => Hash::make('siswa123'),
             'roles' => 'siswa',
-            'nis' => '123454321',
+            'nis' => '52790516',
         ]);
 
         DB::table('users')->insert([
-            'name' => 'Siska Saraswati',
-            'email' => 'siswa2@mail.com',
+            'name' => 'Ferry B Siagian',
+            'email' => 'ferry@gmail.com',
             'password' => Hash::make('siswa123'),
             'roles' => 'siswa',
-            'nis' => '543212345',
+            'nis' => '52790517',
         ]);
 
         // update user_id to guru table as user id
