@@ -9,7 +9,8 @@
                 <div class="card">
                     <div class="card-header d-flex justify-content-between">
                         <h4>List Siswa</h4>
-                        <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"><i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Guru</button>
+                        <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"><i
+                                class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Guru</button>
                     </div>
                     <div class="card-body">
                         @if ($message = Session::get('success'))
@@ -42,12 +43,18 @@
                                         <td>{{ $data->kelas->nama_kelas }}</td>
                                         <td>
                                             <div class="d-flex">
-                                                <a href="{{ route('siswa.show', Crypt::encrypt($data->id)) }}" class="btn btn-primary btn-sm" style="margin-right: 8px"><i class="nav-icon fas fa-user"></i> &nbsp; Profile</a>
-                                                <a href="{{ route('siswa.edit', Crypt::encrypt($data->id)) }}" class="btn btn-success btn-sm"><i class="nav-icon fas fa-edit"></i> &nbsp; Edit</a>
+                                                <a href="{{ route('siswa.show', Crypt::encrypt($data->id)) }}"
+                                                    class="btn btn-primary btn-sm" style="margin-right: 8px"><i
+                                                        class="nav-icon fas fa-user"></i> &nbsp; Profile</a>
+                                                <a href="{{ route('siswa.edit', Crypt::encrypt($data->id)) }}"
+                                                    class="btn btn-success btn-sm"><i class="nav-icon fas fa-edit"></i>
+                                                    &nbsp; Edit</a>
                                                 <form method="POST" action="{{ route('siswa.destroy', $data->id) }}">
                                                     @csrf
                                                     @method('delete')
-                                                    <button class="btn btn-danger btn-sm show_confirm" data-toggle="tooltip"  style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
+                                                    <button class="btn btn-danger btn-sm show_confirm"
+                                                        data-toggle="tooltip" style="margin-left: 8px"><i
+                                                            class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
                                                 </form>
                                             </div>
                                         </td>
@@ -59,6 +66,12 @@
                     </div>
                 </div>
             </div>
+            @if ($errors->has('error'))
+            <div class="alert alert-danger">
+                {{ $errors->first('error') }}
+            </div>
+            @endif
+
             <div class="modal fade" tabindex="-1" role="dialog" id="exampleModal">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
@@ -87,21 +100,28 @@
                                         @endif
                                         <div class="form-group">
                                             <label for="nama">Nama Siswa</label>
-                                            <input type="text" id="nama" name="nama" class="form-control @error('nama') is-invalid @enderror" placeholder="{{ __('Nama Siswa') }}">
+                                            <input type="text" id="nama" name="nama"
+                                                class="form-control @error('nama') is-invalid @enderror"
+                                                placeholder="{{ __('Nama Siswa') }}">
                                         </div>
                                         <div class="d-flex justify-content-between">
                                             <div class="form-group">
                                                 <label for="nis">NIS</label>
-                                                <input type="number" id="nis" name="nis" class="form-control @error('nis') is-invalid @enderror" placeholder="{{ __('NIS Siswa') }}">
+                                                <input type="number" id="nis" name="nis"
+                                                    class="form-control @error('nis') is-invalid @enderror"
+                                                    placeholder="{{ __('NIS Siswa') }}">
                                             </div>
                                             <div class="form-group">
                                                 <label for="telp">No. Telp</label>
-                                                <input type="number" id="telp" name="telp" class="form-control @error('telp') is-invalid @enderror" placeholder="{{ __('No. Telp Siswa') }}">
+                                                <input type="number" id="telp" name="telp"
+                                                    class="form-control @error('telp') is-invalid @enderror"
+                                                    placeholder="{{ __('No. Telp Siswa') }}">
                                             </div>
                                         </div>
                                         <div class="form-group">
                                             <label for="kelas_id">Kelas</label>
-                                            <select id="kelas_id" name="kelas_id" class="select2 form-control @error('kelas_id') is-invalid @enderror">
+                                            <select id="kelas_id" name="kelas_id"
+                                                class="select2 form-control @error('kelas_id') is-invalid @enderror">
                                                 <option value="">-- Pilih kelas --</option>
                                                 @foreach ($kelas as $data )
                                                 <option value="{{ $data->id }}">{{ $data->nama_kelas }}</option>
@@ -110,13 +130,17 @@
                                         </div>
                                         <div class="form-group">
                                             <label>Alamat</label>
-                                            <textarea id="alamat" name="alamat" class="form-control @error('alamat') is-invalid @enderror" placeholder="{{ __('Alamat') }}"></textarea>
+                                            <textarea id="alamat" name="alamat"
+                                                class="form-control @error('alamat') is-invalid @enderror"
+                                                placeholder="{{ __('Alamat') }}"></textarea>
                                         </div>
                                         <div class="form-group">
                                             <label for="foto">Foto Siswa</label>
                                             <div class="input-group">
                                                 <div class="custom-file">
-                                                    <input id="foto" type="file" name="foto" class="form-control @error('foto') is-invalid @enderror" id="foto">
+                                                    <input id="foto" type="file" name="foto"
+                                                        class="form-control @error('foto') is-invalid @enderror"
+                                                        id="foto">
                                                     <label class="custom-file-label" for="foto">Pilih file</label>
                                                 </div>
                                             </div>

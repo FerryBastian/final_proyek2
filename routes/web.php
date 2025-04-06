@@ -119,6 +119,9 @@ Route::get('/guest/home/create', function () {
 Route::get('/guest/home/createNews', function () {
     return view('pages.admin.guest.home.createNews');
 })->name('home.createNews');
+Route::get('/guest/tentang/create', function () {
+    return view('pages.admin.guest.tentang.create');
+})->name('tentang.create');
 
 
 Route::post('/home/storeHero', [HeroController::class, 'store'])->name('home.storeHero');

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Guru;
 use App\Models\Kelas;
+use App\Models\Jurusan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 
@@ -18,7 +19,9 @@ class KelasController extends Controller
     {
         $kelas = Kelas::orderBy('nama_kelas', 'asc')->get();
         $guru = Guru::orderBy('nama', 'asc')->get();
-        return view('pages.admin.kelas.index', compact('kelas', 'guru'));
+        $jurusan = Jurusan::orderBy('nama_jurusan', 'asc') ->get();
+        return view('pages.admin.kelas.index', compact('kelas', 'guru', 'jurusan'));
+        
     }
 
     /**
@@ -42,7 +45,8 @@ class KelasController extends Controller
 
         $this->validate($request, [
             'nama_kelas' => 'required|unique:kelas',
-            'guru_id' => 'required|unique:kelas'
+            'guru_id' => 'required|unique:kelas',
+            'jurusan_id' => 'required'
         ], [
             'nama_kelas.unique' => 'Nama Kelas sudah ada',
             'guru_id.unique' => 'Guru sudah memiliki kelas'

@@ -96,6 +96,15 @@
                                                     @endforeach
                                                 </select>
                                             </div>
+                                            <div class="form-group">
+                                                <label for="jurusan_id">jurusan</label>
+                                                <select id="jurusan_id" name="jurusan_id" class="select2 form-control ">
+                                                    <option value="">-- Pilih Jurusan --</option>
+                                                    @foreach ($jurusan as $data)
+                                                        <option value="{{ $data->id }}">{{ $data->nama_jurusan }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="modal-footer bg-whitesmoke br">

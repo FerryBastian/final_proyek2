@@ -7,6 +7,8 @@ use App\Models\Siswa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
+
 
 class SiswaController extends Controller
 {
@@ -40,37 +42,45 @@ class SiswaController extends Controller
      */
     public function store(Request $request)
     {
+        try {
+            $this->validate($request, [
+                'nama' => 'required',
+                'nis' => 'required|unique:siswas',
+                'telp' => 'required',
+                'alamat' => 'required',
+                'kelas_id' => 'required|unique:siswas',
+                'foto' => 'required|image|mimes:jpeg,png,jpg|max:2048'
+            ], [
+                'nis.unique' => 'NIS sudah terdaftar',
+                'kelas_id.unique' => 'Siswa sudah terdaftar di kelas ini',
+            ]);
 
-        $this->validate($request, [
-            'nama' => 'required',
-            'nis' => 'required|unique:siswas',
-            'telp' => 'required',
-            'alamat' => 'required',
-            'kelas_id' => 'required|unique:siswas',
-            'foto' => 'required|image|mimes:jpeg,png,jpg|max:2048'
-        ], [
-            'nis.unique' => 'NIS sudah terdaftar',
-            'kelas_id.unique' => 'Siswa sudah terdaftar di kelas ini',
-        ]);
+            if (isset($request->foto)) {
+                $file = $request->file('foto');
+                $namaFoto = time() . '.' . $file->getClientOriginalExtension();
+                $foto = $file->storeAs('images/siswa', $namaFoto, 'public');
+            }
 
-        if (isset($request->foto)) {
-            $file = $request->file('foto');
-            $namaFoto = time() . '.' . $file->getClientOriginalExtension();
-            $foto = $file->storeAs('images/siswa', $namaFoto, 'public');
+            $siswa = new Siswa;
+            $siswa->nama = $request->nama;
+            $siswa->nis = $request->nis;
+            $siswa->telp = $request->telp;
+            $siswa->alamat = $request->alamat;
+            $siswa->kelas_id = $request->kelas_id;
+            $siswa->foto = $foto;
+            $siswa->save();
+
+            return redirect()->route('siswa.index')->with('success', 'Data siswa berhasil ditambahkan');
+
+        } catch (\Exception $e) {
+            // Log the error message
+            Log::error('Error while storing siswa: ' . $e->getMessage());
+
+            // Return a response with an error message
+            return redirect()->back()->with('error', 'Terjadi kesalahan saat menyimpan data siswa');
         }
-
-        $siswa = new Siswa;
-        $siswa->nama = $request->nama;
-        $siswa->nis = $request->nis;
-        $siswa->telp = $request->telp;
-        $siswa->alamat = $request->alamat;
-        $siswa->kelas_id = $request->kelas_id;
-        $siswa->foto = $foto;
-        $siswa->save();
-
-
-        return redirect()->route('siswa.index')->with('success', 'Data siswa berhasil ditambahkan');
     }
+
 
     /**
      * Display the specified resource.
