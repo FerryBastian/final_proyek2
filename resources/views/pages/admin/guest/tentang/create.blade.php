@@ -6,26 +6,21 @@
     <div class="bg-white rounded-lg shadow p-6 max-w-4xl mx-auto">
         <h2 class="text-2xl font-bold mb-6">Halaman Tentang Kami</h2>
 
-        <form action="" method="POST">
-            @csrf
-
-            {{-- Deskripsi --}}
-            <div class="mb-6">
-                <label for="deskripsi" class="block text-gray-700 font-semibold mb-2">Deskripsi</label>
-                <textarea name="deskripsi" id="deskripsi" rows="15"
-                    class="w-full border rounded px-3 py-2">{{ old('deskripsi') }}</textarea>
-            </div>
-
-            <div class="flex justify-between">
-                <button type="button" onclick="showPreview()"
-                    class="bg-yellow-500 text-white px-6 py-2 rounded hover:bg-yellow-600">
-                    Preview
-                </button>
-                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
-                    Simpan
-                </button>
-            </div>
-        </form>
+        <form action="{{ url('/about') }}" method="POST">
+          @csrf
+  
+          <div class="mb-6">
+              <label for="deskripsi" class="block text-gray-700 font-semibold mb-2">Deskripsi</label>
+              <textarea name="deskripsi" id="deskripsi" rows="15"
+                  class="w-full border rounded px-3 py-2">{{ old('deskripsi', $about->deskripsi ?? '') }}</textarea>
+          </div>
+  
+          <div class="flex justify-between">
+              <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+                  Simpan
+              </button>
+          </div>
+      </form>
     </div>
 </div>
 

@@ -4,6 +4,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HeroController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\AboutController;
+
 
 
 /*
@@ -24,3 +26,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::get('heroes', [HeroController::class, 'index']);
 Route::get('/news', [NewsController::class, 'index']);
+Route::get('/about', [AboutController::class, 'apiGet']);
+

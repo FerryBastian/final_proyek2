@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\HeroController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\AboutController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -126,6 +128,9 @@ Route::get('/guest/tentang/create', function () {
 
 Route::post('/home/storeHero', [HeroController::class, 'store'])->name('home.storeHero');
 Route::post('/home/store', [NewsController::class, 'store'])->name('home.store');
+
+Route::get('/about', [AboutController::class, 'index']);
+Route::post('/about', [AboutController::class, 'store']);
 
 
 
