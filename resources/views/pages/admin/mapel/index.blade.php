@@ -112,24 +112,30 @@
 @endsection
 
 @push('script')
+@if ($errors->any())
+<script>
+    $(document).ready(function() {
+        $('#exampleModal').modal('show');
+    });
+</script>
+@endif
+
 <script type="text/javascript">
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
-        var name = $(this).data("name");
         event.preventDefault();
         swal({
-                title: `Yakin ingin menghapus data ini?`
-                , text: "Data akan terhapus secara permanen!"
-                , icon: "warning"
-                , buttons: true
-                , dangerMode: true
-            , })
-            .then((willDelete) => {
-                if (willDelete) {
-                    form.submit();
-                }
-            });
+            title: `Yakin ingin menghapus data ini?`,
+            text: "Data akan terhapus secara permanen!",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        }).then((willDelete) => {
+            if (willDelete) {
+                form.submit();
+            }
+        });
     });
-
 </script>
 @endpush
+

@@ -9,7 +9,8 @@
                 <div class="card">
                     <div class="card-header d-flex justify-content-between">
                         <h4>List Jurusan</h4>
-                        <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"><i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Jurusan</button>
+                        <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"><i
+                                class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Jurusan</button>
                     </div>
                     <div class="card-body">
                         @if ($message = Session::get('success'))
@@ -38,11 +39,15 @@
                                         <td>{{ $data->nama_jurusan }}</td>
                                         <td>
                                             <div class="d-flex">
-                                                <a href="{{ route('jurusan.edit', $data->id) }}" class="btn btn-success btn-sm"><i class="nav-icon fas fa-edit"></i> &nbsp; Edit</a>
+                                                <a href="{{ route('jurusan.edit', $data->id) }}"
+                                                    class="btn btn-success btn-sm"><i class="nav-icon fas fa-edit"></i>
+                                                    &nbsp; Edit</a>
                                                 <form method="POST" action="{{ route('jurusan.destroy', $data->id) }}">
                                                     @csrf
                                                     @method('delete')
-                                                    <button class="btn btn-danger btn-sm show_confirm" data-toggle="tooltip"  style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
+                                                    <button class="btn btn-danger btn-sm show_confirm"
+                                                        data-toggle="tooltip" style="margin-left: 8px"><i
+                                                            class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
                                                 </form>
                                             </div>
                                         </td>
@@ -82,7 +87,10 @@
                                         @endif
                                         <div class="form-group">
                                             <label for="nama_jurusan">Nama Jurusan</label>
-                                            <input type="text" id="nama_jurusan" name="nama_jurusan" class="form-control @error('nama_jurusan') is-invalid @enderror" placeholder="{{ __('Nama Jurusan') }}">
+                                            <input type="text" id="nama_jurusan" name="nama_jurusan"
+                                                class="form-control @error('nama_jurusan') is-invalid @enderror"
+                                                value="{{ old('nama_jurusan') }}"
+                                                placeholder="{{ __('Nama Jurusan') }}">
                                         </div>
                                     </div>
                                 </div>
@@ -101,24 +109,31 @@
 @endsection
 
 @push('script')
+@if ($errors->any())
+<script>
+    $(document).ready(function() {
+        $('#exampleModal').modal('show');
+    });
+</script>
+@endif
+
 <script type="text/javascript">
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
         var name = $(this).data("name");
         event.preventDefault();
         swal({
-                title: `Yakin ingin menghapus data ini?`
-                , text: "Data akan terhapus secara permanen!"
-                , icon: "warning"
-                , buttons: true
-                , dangerMode: true
-            , })
+                title: `Yakin ingin menghapus data ini?`,
+                text: "Data akan terhapus secara permanen!",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
             .then((willDelete) => {
                 if (willDelete) {
                     form.submit();
                 }
             });
     });
-
 </script>
 @endpush

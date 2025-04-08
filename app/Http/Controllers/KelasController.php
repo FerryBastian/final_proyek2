@@ -7,6 +7,8 @@ use App\Models\Kelas;
 use App\Models\Jurusan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Validation\Rule;
+
 
 class KelasController extends Controller
 {
@@ -19,9 +21,8 @@ class KelasController extends Controller
     {
         $kelas = Kelas::orderBy('nama_kelas', 'asc')->get();
         $guru = Guru::orderBy('nama', 'asc')->get();
-        $jurusan = Jurusan::orderBy('nama_jurusan', 'asc') ->get();
+        $jurusan = Jurusan::orderBy('nama_jurusan', 'asc')->get();
         return view('pages.admin.kelas.index', compact('kelas', 'guru', 'jurusan'));
-        
     }
 
     /**
@@ -90,19 +91,26 @@ class KelasController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
-    {
-        $this->validate($request, [
-            'guru_id' => 'required|unique:kelas'
-        ], [
-            'guru_id.unique' => 'Guru sudah memiliki kelas'
-        ]);
+{
+    $this->validate($request, [
+        'nama_kelas' => 'required',
+        'guru_id' => [
+            'required',
+            Rule::unique('kelas', 'guru_id')->ignore($id)
+        ]
+    ], [
+        'nama_kelas.required' => 'Nama kelas tidak boleh kosong',
+        'guru_id.required' => 'Wali kelas harus dipilih',
+        'guru_id.unique' => 'Guru sudah menjadi wali kelas lain'
+    ]);
 
-        $data = $request->all();
-        $kelas = Kelas::findOrFail($id);
-        $kelas->update($data);
+    $data = $request->all();
+    $kelas = Kelas::findOrFail($id);
+    $kelas->update($data);
 
-        return redirect()->route('kelas.index')->with('success', 'Data kelas berhasil diperbarui');
-    }
+    return redirect()->route('kelas.index')->with('success', 'Data kelas berhasil diperbarui');
+}
+
 
     /**
      * Remove the specified resource from storage.

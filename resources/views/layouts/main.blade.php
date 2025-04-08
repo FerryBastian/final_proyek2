@@ -9,9 +9,11 @@
 
   {{-- Styling --}}
   @include('includes.style')
+  
   @stack('style')
 </head>
 
+@stack('script')
 <body>
   <div id="app">
     <div class="main-wrapper">

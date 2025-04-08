@@ -127,6 +127,13 @@
 @endsection
 
 @push('script')
+@if ($errors->any())
+<script>
+    $(document).ready(function() {
+        $('#exampleModal').modal('show');
+    });
+</script>
+@endif
 <script type="text/javascript">
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
