@@ -40,18 +40,18 @@ use App\Http\Controllers\AboutController;
 Route::get('/', function () {
     return view('pages.homepage');
 });
-Route::get('/homepage', function () {
-    return view('pages.homepage');
-});
-Route::get('/section2', function () {
-    return view('pages.section2');
-});
-Route::get('/section3', function () {
-    return view('pages.section3');
-});
-Route::get('/section4', function () {
-    return view('pages.section4');
-});
+// Route::get('/homepage', function () {
+//     return view('pages.homepage');
+// });
+// Route::get('/section2', function () {
+//     return view('pages.section2');
+// });
+// Route::get('/section3', function () {
+//     return view('pages.section3');
+// });
+// Route::get('/section4', function () {
+//     return view('pages.section4');
+// });
 
 
 Route::get('/login', function () {

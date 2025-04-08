@@ -37,9 +37,9 @@
 					<div class="collapse navbar-collapse offset" id="navbarSupportedContent">
                     <ul class="nav navbar-nav menu_nav justify-content-end">
 							<li class="nav-item active"><a class="nav-link" href="homepage">Home</a></li>
-							<li class="nav-item"><a class="nav-link" href="section2">Fasilitas</a></li>
+							{{-- <li class="nav-item"><a class="nav-link" href="section2">Fasilitas</a></li>
 							<li class="nav-item"><a class="nav-link" href="section3">Peraturan</a> </li>
-							<li class="nav-item "><a class="nav-link" href="section4">About</a>	</li>
+							<li class="nav-item "><a class="nav-link" href="section4">About</a>	</li> --}}
 							<li class="nav-item"><a class="nav-link" href="login">Login</a></li>
 						</ul>
 					</div>
@@ -65,7 +65,7 @@
 	</section>
 	<!--================End About Banner Area =================-->
 
-	<!--================ Start About Area =================-->
+	{{-- <!--================ Start About Area =================-->
 	<section class="about-area section_gap gray-bg">
 		<div class="container">
 			<div class="row align-items-center justify-content-between">
@@ -336,7 +336,7 @@
         </div>
     </div>
 </footer>
-	<!--================End Footer Area =================-->
+	<!--================End Footer Area =================--> --}}
 
 
 
