@@ -1,4 +1,5 @@
 @extends('layouts.main')
+
 @section('title', 'List Jadwal')
 
 @push('style')
@@ -13,13 +14,13 @@
                 <div class="card">
                     <div class="card-header d-flex justify-content-between">
                         <h4>List Jadwal</h4>
-                        <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"><i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Jadwal</button>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Jadwal</button>
                     </div>
                     <div class="card-body">
                         @if ($message = Session::get('success'))
                         <div class="alert alert-success alert-dismissible show fade">
                             <div class="alert-body">
-                                <button class="close" data-dismiss="alert">
+                                <button class="close" data-bs-dismiss="alert">
                                     <span>&times;</span>
                                 </button>
                                 {{ $message }}
@@ -54,7 +55,7 @@
                                                 <form method="POST" action="{{ route('jadwal.destroy', $data->id) }}">
                                                     @csrf
                                                     @method('delete')
-                                                    <button class="btn btn-danger btn-sm show_confirm" data-toggle="tooltip"  style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
+                                                    <button class="btn btn-danger btn-sm show_confirm" data-bs-toggle="tooltip" style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
                                                 </form>
                                             </div>
                                         </td>
@@ -66,12 +67,14 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Modal Tambah Jadwal -->
             <div class="modal fade" tabindex="-1" role="dialog" id="exampleModal">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">Tambah Jadwal</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -83,18 +86,18 @@
                                         @if ($errors->any())
                                         <div class="alert alert-danger alert-dismissible show fade">
                                             <div class="alert-body">
-                                                <button class="close" data-dismiss="alert">
+                                                <button class="close" data-bs-dismiss="alert">
                                                     <span>&times;</span>
                                                 </button>
-                                                @foreach ($errors->all() as $error )
-                                                {{ $error }}
+                                                @foreach ($errors->all() as $error)
+                                                <p>{{ $error }}</p>
                                                 @endforeach
                                             </div>
                                         </div>
                                         @endif
                                         <div class="form-group">
                                             <label for="mapel_id">Mata Pelajaran</label>
-                                            <select id="mapel_id" name="mapel_id" class="select2 form-control ">
+                                            <select id="mapel_id" name="mapel_id" class="select2 form-control">
                                                 <option value="">-- Pilih Mata Pelajaran --</option>
                                                 @foreach ($mapel as $data)
                                                 <option value="{{ $data->id }}">{{ $data->nama_mapel }}</option>
@@ -103,7 +106,7 @@
                                         </div>
                                         <div class="form-group">
                                             <label for="kelas_id">Kelas</label>
-                                            <select id="kelas_id" name="kelas_id" class="select2 form-control ">
+                                            <select id="kelas_id" name="kelas_id" class="select2 form-control">
                                                 <option value="">-- Pilih Kelas --</option>
                                                 @foreach ($kelas as $data)
                                                 <option value="{{ $data->id }}">{{ $data->nama_kelas }}</option>
@@ -112,7 +115,7 @@
                                         </div>
                                         <div class="form-group">
                                             <label for="hari">Hari</label>
-                                            <select id="hari" name="hari" class="select2 form-control ">
+                                            <select id="hari" name="hari" class="select2 form-control">
                                                 <option value="">-- Pilih Hari --</option>
                                                 <option value="senin">Senin</option>
                                                 <option value="selasa">Selasa</option>
@@ -123,16 +126,16 @@
                                         </div>
                                         <div class="form-group">
                                             <label for="dari_jam">Mulai dari jam</label>
-                                            <input class="form-control" type="text" name="dari_jam" id="time1" />
+                                            <input class="form-control" type="text" name="dari_jam" id="time1" value="{{ old('dari_jam') }}" />
                                         </div>
                                         <div class="form-group">
                                             <label for="sampai_jam">Sampai dari jam</label>
-                                            <input class="form-control" type="text" name="sampai_jam" id="time2" />
+                                            <input class="form-control" type="text" name="sampai_jam" id="time2" value="{{ old('sampai_jam') }}" />
                                         </div>
                                     </div>
                                 </div>
                                 <div class="modal-footer br">
-                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Tutup</button>
+                                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Tutup</button>
                                     <button type="submit" class="btn btn-primary">Simpan</button>
                                 </div>
                             </form>
@@ -153,41 +156,38 @@
     });
 </script>
 @endif
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.37/js/bootstrap-datetimepicker.min.js"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment.min.js"></script>
+
 <script type="text/javascript">
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
-        var name = $(this).data("name");
         event.preventDefault();
         swal({
-                title: `Yakin ingin menghapus data ini?`
-                , text: "Data akan terhapus secara permanen!"
-                , icon: "warning"
-                , buttons: true
-                , dangerMode: true
-            , })
-            .then((willDelete) => {
-                if (willDelete) {
-                    form.submit();
-                }
-            });
+            title: `Yakin ingin menghapus data ini?`,
+            text: "Data akan terhapus secara permanen!",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        }).then((willDelete) => {
+            if (willDelete) {
+                form.submit();
+            }
+        });
     });
-
 </script>
 
 <script>
     $('#time1').datetimepicker({
         format: 'HH:mm:ss'
     });
-
 </script>
 
 <script>
     $('#time2').datetimepicker({
         format: 'HH:mm:ss'
     });
-
 </script>
 
 @endpush

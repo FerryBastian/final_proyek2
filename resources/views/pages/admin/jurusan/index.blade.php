@@ -9,14 +9,15 @@
                 <div class="card">
                     <div class="card-header d-flex justify-content-between">
                         <h4>List Jurusan</h4>
-                        <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"><i
-                                class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Jurusan</button>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                            <i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Jurusan
+                        </button>
                     </div>
                     <div class="card-body">
                         @if ($message = Session::get('success'))
                         <div class="alert alert-success alert-dismissible show fade">
                             <div class="alert-body">
-                                <button class="close" data-dismiss="alert">
+                                <button class="close" data-bs-dismiss="alert">
                                     <span>&times;</span>
                                 </button>
                                 {{ $message }}
@@ -46,8 +47,9 @@
                                                     @csrf
                                                     @method('delete')
                                                     <button class="btn btn-danger btn-sm show_confirm"
-                                                        data-toggle="tooltip" style="margin-left: 8px"><i
-                                                            class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
+                                                        data-toggle="tooltip" style="margin-left: 8px">
+                                                        <i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus
+                                                    </button>
                                                 </form>
                                             </div>
                                         </td>
@@ -59,12 +61,14 @@
                     </div>
                 </div>
             </div>
-            <div class="modal fade" tabindex="-1" role="dialog" id="exampleModal">
+
+            <!-- Modal Tambah Jurusan -->
+            <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title">Tambah Jurusan</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <h5 class="modal-title" id="exampleModalLabel">Tambah Jurusan</h5>
+                            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -76,11 +80,11 @@
                                         @if ($errors->any())
                                         <div class="alert alert-danger alert-dismissible show fade">
                                             <div class="alert-body">
-                                                <button class="close" data-dismiss="alert">
+                                                <button class="close" data-bs-dismiss="alert">
                                                     <span>&times;</span>
                                                 </button>
                                                 @foreach ($errors->all() as $error )
-                                                {{ $error }}
+                                                <p>{{ $error }}</p>
                                                 @endforeach
                                             </div>
                                         </div>
@@ -95,7 +99,7 @@
                                     </div>
                                 </div>
                                 <div class="modal-footer br">
-                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Tutup</button>
+                                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Tutup</button>
                                     <button type="submit" class="btn btn-primary">Simpan</button>
                                 </div>
                             </form>
@@ -103,6 +107,7 @@
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -112,15 +117,16 @@
 @if ($errors->any())
 <script>
     $(document).ready(function() {
+        // Menampilkan modal ketika ada error
         $('#exampleModal').modal('show');
     });
 </script>
 @endif
 
 <script type="text/javascript">
+    // Konfirmasi Hapus Data
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
-        var name = $(this).data("name");
         event.preventDefault();
         swal({
                 title: `Yakin ingin menghapus data ini?`,

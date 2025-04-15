@@ -10,13 +10,13 @@
                 <div class="card">
                     <div class="card-header d-flex justify-content-between">
                         <h4>List Guru</h4>
-                        <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"><i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Guru</button>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Guru</button>
                     </div>
                     <div class="card-body">
                         @if ($message = Session::get('success'))
                         <div class="alert alert-success alert-dismissible show fade">
                             <div class="alert-body">
-                                <button class="close" data-dismiss="alert">
+                                <button class="close" data-bs-dismiss="alert">
                                     <span>&times;</span>
                                 </button>
                                 {{ $message }}
@@ -48,7 +48,7 @@
                                                 <form method="POST" action="{{ route('guru.destroy', $data->id) }}">
                                                     @csrf
                                                     @method('delete')
-                                                    <button class="btn btn-danger btn-sm show_confirm" data-toggle="tooltip"  style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
+                                                    <button class="btn btn-danger btn-sm show_confirm" data-toggle="tooltip" style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
                                                 </form>
                                             </div>
                                         </td>
@@ -60,12 +60,14 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Modal Tambah Guru -->
             <div class="modal fade" tabindex="-1" role="dialog" id="exampleModal">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title">Tambah Mata Pelajaran</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <h5 class="modal-title">Tambah Data Guru</h5>
+                            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -77,11 +79,11 @@
                                         @if ($errors->any())
                                         <div class="alert alert-danger alert-dismissible show fade">
                                             <div class="alert-body">
-                                                <button class="close" data-dismiss="alert">
+                                                <button class="close" data-bs-dismiss="alert">
                                                     <span>&times;</span>
                                                 </button>
-                                                @foreach ($errors->all() as $error )
-                                                {{ $error }}
+                                                @foreach ($errors->all() as $error)
+                                                <p>{{ $error }}</p>
                                                 @endforeach
                                             </div>
                                         </div>
@@ -104,20 +106,20 @@
                                             <label for="mapel_id">Mapel</label>
                                             <select id="mapel_id" name="mapel_id" class="select2 form-control @error('mapel_id') is-invalid @enderror">
                                                 <option value="">-- Pilih Mapel --</option>
-                                                @foreach ($mapel as $data )
+                                                @foreach ($mapel as $data)
                                                 <option value="{{ $data->id }}">{{ $data->nama_mapel }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
                                         <div class="form-group">
-                                            <label>Textarea</label>
-                                            <textarea id="alamat" name="alamat" class="form-control @error('alamat') is-invalid @enderror" placeholder="{{ __('Alamat') }}" value="{{ old('alamat') }}"></textarea>
+                                            <label>Alamat</label>
+                                            <textarea id="alamat" name="alamat" class="form-control @error('alamat') is-invalid @enderror" placeholder="{{ __('Alamat') }}">{{ old('alamat') }}</textarea>
                                         </div>
                                         <div class="form-group">
                                             <label for="foto">Foto Guru</label>
                                             <div class="input-group">
                                                 <div class="custom-file">
-                                                    <input id="foto" type="file" name="foto" class="form-control @error('foto') is-invalid @enderror" id="foto">
+                                                    <input id="foto" type="file" name="foto" class="form-control @error('foto') is-invalid @enderror" value="{{ old('foto') }}">
                                                     <label class="custom-file-label" for="foto">Pilih file</label>
                                                 </div>
                                             </div>
@@ -125,7 +127,7 @@
                                     </div>
                                 </div>
                                 <div class="modal-footer br">
-                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Tutup</button>
+                                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Tutup</button>
                                     <button type="submit" class="btn btn-primary">Simpan</button>
                                 </div>
                             </form>
@@ -133,6 +135,7 @@
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -142,6 +145,7 @@
 @if ($errors->any())
 <script>
     $(document).ready(function() {
+        // Menampilkan modal jika ada error
         $('#exampleModal').modal('show');
     });
 </script>
@@ -150,21 +154,18 @@
 <script type="text/javascript">
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
-        var name = $(this).data("name");
         event.preventDefault();
         swal({
-                title: `Yakin ingin menghapus data ini?`
-                , text: "Data akan terhapus secara permanen!"
-                , icon: "warning"
-                , buttons: true
-                , dangerMode: true
-            , })
-            .then((willDelete) => {
-                if (willDelete) {
-                    form.submit();
-                }
-            });
+            title: `Yakin ingin menghapus data ini?`,
+            text: "Data akan terhapus secara permanen!",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        }).then((willDelete) => {
+            if (willDelete) {
+                form.submit();
+            }
+        });
     });
-
 </script>
 @endpush

@@ -1,4 +1,5 @@
 @extends('layouts.main')
+
 @section('title', 'List User')
 
 @section('content')
@@ -9,13 +10,13 @@
                 <div class="card">
                     <div class="card-header d-flex justify-content-between">
                         <h4>List User</h4>
-                        <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"><i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data User</button>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data User</button>
                     </div>
                     <div class="card-body">
                         @if ($message = Session::get('success'))
                         <div class="alert alert-success alert-dismissible show fade">
                             <div class="alert-body">
-                                <button class="close" data-dismiss="alert">
+                                <button class="close" data-bs-dismiss="alert">
                                     <span>&times;</span>
                                 </button>
                                 {{ $message }}
@@ -25,7 +26,7 @@
                         @if ($message = Session::get('error'))
                         <div class="alert alert-danger alert-dismissible show fade">
                             <div class="alert-body">
-                                <button class="close" data-dismiss="alert">
+                                <button class="close" data-bs-dismiss="alert">
                                     <span>&times;</span>
                                 </button>
                                 {{ $message }}
@@ -53,7 +54,7 @@
                                                 <form method="POST" action="{{ route('user.destroy', $data->id) }}">
                                                     @csrf
                                                     @method('delete')
-                                                    <button class="btn btn-danger btn-sm show_confirm" data-toggle="tooltip" title='Delete' style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
+                                                    <button class="btn btn-danger btn-sm show_confirm" data-bs-toggle="tooltip" title='Delete' style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
                                                 </form>
                                             </div>
                                         </td>
@@ -65,14 +66,14 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Modal Tambah User -->
             <div class="modal fade" tabindex="-1" role="dialog" id="exampleModal">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">Tambah User</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">&times;</button>
                         </div>
                         <div class="modal-body">
                             <form action="{{ route('user.store') }}" method="POST">
@@ -82,11 +83,11 @@
                                         @if ($errors->any())
                                         <div class="alert alert-danger alert-dismissible show fade">
                                             <div class="alert-body">
-                                                <button class="close" data-dismiss="alert">
+                                                <button class="btn-close" data-bs-dismiss="alert">
                                                     <span>&times;</span>
                                                 </button>
-                                                @foreach ($errors->all() as $error )
-                                                {{ $error }}
+                                                @foreach ($errors->all() as $error)
+                                                <p>{{ $error }}</p>
                                                 @endforeach
                                             </div>
                                         </div>
@@ -100,16 +101,16 @@
                                             <label for="roles">Roles</label>
                                             <select id="roles" name="roles" class="select2 form-control @error('roles') is-invalid @enderror">
                                                 <option value="">-- Pilih Roles --</option>
-                                                <option value="admin">Admin</option>
-                                                <option value="guru">Guru</option>
-                                                <option value="siswa">Siswa</option>
+                                                <option value="admin" {{ old('roles') == 'admin' ? 'selected' : '' }}>Admin</option>
+                                                <option value="guru" {{ old('roles') == 'guru' ? 'selected' : '' }}>Guru</option>
+                                                <option value="siswa" {{ old('roles') == 'siswa' ? 'selected' : '' }}>Siswa</option>
                                             </select>
                                         </div>
                                         <div class="form-group" id="noId"></div>
                                     </div>
                                 </div>
-                                <div class="modal- br">
-                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Tutup</button>
+                                <div class="modal-footer br">
+                                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Tutup</button>
                                     <button type="submit" class="btn btn-primary">Simpan</button>
                                 </div>
                             </form>
@@ -117,6 +118,7 @@
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -130,26 +132,25 @@
     });
 </script>
 @endif
+
 <script type="text/javascript">
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
-        var name = $(this).data("name");
         event.preventDefault();
         swal({
-                title: `Yakin ingin menghapus data ini?`
-                , text: "Data akan terhapus secara permanen!"
-                , icon: "warning"
-                , buttons: true
-                , dangerMode: true
-            , })
-            .then((willDelete) => {
-                if (willDelete) {
-                    form.submit();
-                }
-            });
+            title: `Yakin ingin menghapus data ini?`,
+            text: "Data akan terhapus secara permanen!",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        }).then((willDelete) => {
+            if (willDelete) {
+                form.submit();
+            }
+        });
     });
-
 </script>
+
 <script>
     $(document).ready(function() {
         $('#roles').change(function() {
@@ -157,14 +158,14 @@
             if (kel == "guru") {
                 $("#noId").html('<label for="nip">NIP guru</label><input id="nip" type="text" onkeypress="return inputAngka(event)" placeholder="NIP Guru" class="form-control" name="nip" autocomplete="off">');
             } else if (kel == "siswa") {
-                $("#noId").html(`<label for="nis">NIS Siswa</label><input id="nis" type="text" placeholder="NIS Siswa" class="form-control" name="nis" autocomplete="off">`);
+                $("#noId").html('<label for="nis">NIS Siswa</label><input id="nis" type="text" placeholder="NIS Siswa" class="form-control" name="nis" autocomplete="off">');
             } else if (kel == "admin") {
-                $("#noId").html(`<label for="name">Nama Admin</label><input id="name" type="text" placeholder="Nama admin" class="form-control" name="name" autocomplete="off">`);
+                $("#noId").html('<label for="name">Nama Admin</label><input id="name" type="text" placeholder="Nama admin" class="form-control" name="name" autocomplete="off">');
             } else {
                 $("#noId").html("")
             }
         });
     });
-
 </script>
+
 @endpush
