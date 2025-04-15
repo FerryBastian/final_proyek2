@@ -155,49 +155,45 @@
             <form method="POST" action="{{ route('login') }}">
               @csrf
               <div>
-                <!-- Username Input -->
-                <div class="mb-3">
-                  <input id="email" placeholder="Username" type="email"
-                    class="w-full px-8 py-2 text-lg border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#50A7B5] @error('email') border-red-500 @enderror"
-                    name="email" value="{{ old('email') }}" required autofocus>
-                  @error('email')
-                  <span class="text-sm text-red-500" role="alert">
-                    <strong>{{ $message }}</strong>
-                  </span>
-                  @enderror
-                </div>
-              
-                <!-- Password Input -->
-                <div class="mb-3">
-                  <input id="password" placeholder="Password" type="password"
-                    class="w-full px-8 py-2 text-lg border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#50A7B5] @error('password') border-red-500 @enderror"
-                    name="password" tabindex="2" required autocomplete="current-password">
-                  @error('password')
-                  <span class="text-sm text-red-500" role="alert">
-                    <strong>{{ $message }}</strong>
-                  </span>
-                  @enderror
-                </div>
-              
-                <!-- Forgot Password Link -->
-                <div class="text-right mt-1">
-                  @if (Route::has('password.request'))
-                  <a class="text-sm text-blue-500 hover:underline" href="{{ route('password.request') }}">
-                    {{ __('Forgot Your Password?') }}
-                  </a>
-                  @endif
-                </div>
+                  <!-- Input Username -->
+                  <div class="mb-3">
+                      <input id="email" placeholder="Username" type="email"
+                          class="w-full px-8 py-2 text-lg border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#50A7B5] @error('email') border-red-500 @enderror"
+                          name="email" value="{{ old('email') }}" required autofocus>
+                      
+                      <!-- Menampilkan pesan error untuk email -->
+                      @error('email')
+                          <span class="text-sm text-red-500" role="alert">
+                              <strong>{{ $message }}</strong>
+                          </span>
+                      @enderror
+                  </div>
+          
+                  <!-- Input Password -->
+                  <div class="mb-3">
+                      <input id="password" placeholder="Password" type="password"
+                          class="w-full px-8 py-2 text-lg border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#50A7B5] @error('password') border-red-500 @enderror"
+                          name="password" tabindex="2" required autocomplete="current-password">
+                      
+                      <!-- Menampilkan pesan error untuk password -->
+                      @error('password')
+                          <span class="text-sm text-red-500" role="alert">
+                              <strong>{{ $message }}</strong>
+                          </span>
+                      @enderror
+                  </div>
+          
+                  <!-- Submit Button -->
+                  <div class="mb-6">
+                      <button type="submit"
+                          class="w-full px-6 py-2 text-lg bg-[#50A7B5] text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                          Login
+                      </button>
+                  </div>
               </div>
-              
+          </form>
+          
 
-              <!-- Submit Button -->
-              <div class="mb-6">
-                <button type="submit"
-                  class="w-full px-6 py-2 text-lg bg-[#50A7B5] text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  Login
-                </button>
-              </div>
-            </form>
           </div>
         </div>
       </div>
