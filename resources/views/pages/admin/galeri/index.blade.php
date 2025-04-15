@@ -79,11 +79,10 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">Tambah Galeri</h5>
-                            <!-- Tombol X untuk menutup modal -->
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('galeri.store') }}" method="POST" enctype="multipart/form-data">
+                            <form id="galeri-form" action="{{ route('galeri.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-12">
@@ -100,10 +99,20 @@
                                         <div class="form-group">
                                             <label for="judul">Judul</label>
                                             <input type="text" id="judul" name="judul" class="form-control @error('judul') is-invalid @enderror" placeholder="{{ __('Judul Galeri') }}">
+                                            @error('judul')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
                                         </div>
                                         <div class="form-group">
                                             <label for="deskripsi">Deskripsi</label>
                                             <textarea id="deskripsi" name="deskripsi" class="form-control @error('deskripsi') is-invalid @enderror" placeholder="{{ __('Deskripsi') }}"></textarea>
+                                            @error('deskripsi')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
                                         </div>
                                         <div class="form-group">
                                             <label for="file">File Gambar</label>
@@ -113,12 +122,17 @@
                                                     <label class="custom-file-label" for="file">Pilih file</label>
                                                 </div>
                                             </div>
+                                            @error('file')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
                                         </div>
                                     </div>
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Tutup</button>
-                                    <button type="submit" class="btn btn-primary">Simpan</button>
+                                    <button type="submit" id="submit-btn" class="btn btn-primary">Simpan</button>
                                 </div>
                             </form>
                         </div>
@@ -132,31 +146,69 @@
 @endsection
 
 @push('script')
-@if ($errors->any())
-<script>
-    $(document).ready(function() {
-        $('#exampleModal').modal('show');
-    });
-</script>
-@endif
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script type="text/javascript">
     // Konfirmasi sebelum menghapus data
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
         event.preventDefault();
-        swal({
+        Swal.fire({
             title: `Yakin ingin menghapus data ini?`,
             text: "Data akan terhapus secara permanen!",
             icon: "warning",
-            buttons: true,
+            showCancelButton: true,
+            cancelButtonText: "Batal",
+            confirmButtonText: "Hapus",
             dangerMode: true,
-        }).then((willDelete) => {
-            if (willDelete) {
+        }).then((result) => {
+            if (result.isConfirmed) {
                 form.submit();
             }
         });
     });
-</script>
 
+    // Cek form dan validasi sebelum submit
+    $('#submit-btn').click(function(event) {
+        event.preventDefault(); // Mencegah form submit langsung
+
+        // Reset is-invalid class sebelum validasi
+        $('#galeri-form input, #galeri-form textarea').removeClass('is-invalid');
+
+        var emptyFields = [];
+        var valid = true;
+
+        // Cek field kosong
+        $('#galeri-form input, #galeri-form textarea').each(function() {
+            if ($(this).val() === "") {
+                $(this).addClass('is-invalid');  // Menandai field yang kosong
+                emptyFields.push($(this).attr('name'));  // Menyimpan nama field yang kosong
+                valid = false;
+            }
+        });
+
+        if (!valid) {
+            // Menampilkan pesan SweetAlert jika ada field yang kosong
+            var message = "Field berikut harus diisi: " + emptyFields.join(", ");
+            Swal.fire({
+                icon: 'error',
+                title: 'Oops...',
+                text: message,
+            });
+        } else {
+            // Jika semua field valid, kirim form
+            Swal.fire({
+                title: 'Apakah kamu yakin?',
+                text: "Data akan disimpan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, simpan!',
+                cancelButtonText: 'Batal',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $('#galeri-form').submit();  // Submit form jika tombol "Ya" ditekan
+                }
+            });
+        }
+    });
+</script>
 @endpush

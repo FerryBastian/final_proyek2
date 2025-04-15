@@ -79,7 +79,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('siswa.store') }}" method="POST" enctype="multipart/form-data">
+                            <form id="siswa-form" action="{{ route('siswa.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-12">
@@ -168,21 +168,56 @@
 </script>
 @endif
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script type="text/javascript">
+    // Konfirmasi Hapus
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
         event.preventDefault();
-        swal({
-            title: `Yakin ingin menghapus data ini?`,
+        Swal.fire({
+            title: 'Yakin ingin menghapus data ini?',
             text: "Data akan terhapus secara permanen!",
-            icon: "warning",
-            buttons: true,
-            dangerMode: true,
-        }).then((willDelete) => {
-            if (willDelete) {
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Hapus!',
+            cancelButtonText: 'Batal',
+            dangerMode: true
+        }).then((result) => {
+            if (result.isConfirmed) {
                 form.submit();
             }
         });
     });
+
+    // Validasi form saat submit
+    $('#siswa-form').submit(function(event) {
+        let isValid = true;
+        let missingFields = [];
+
+        // Reset kelas is-invalid
+        $('#nama, #nis, #telp, #kelas_id, #alamat, #foto').removeClass('is-invalid');
+
+        // Periksa apakah ada field yang kosong
+        $('#nama, #nis, #telp, #kelas_id, #alamat, #foto').each(function() {
+            if ($(this).val().trim() === "") {
+                isValid = false;
+                missingFields.push($(this).prev('label').text());
+                $(this).addClass('is-invalid');
+            }
+        });
+
+        // Jika ada field yang kosong, tampilkan SweetAlert dan batalkan submit
+        if (!isValid) {
+            event.preventDefault(); // Mencegah form submit
+            Swal.fire({
+                title: 'Error!',
+                text: 'Anda harus mengisi Field: ' + missingFields.join(', '),
+                icon: 'error',
+                confirmButtonText: 'Tutup'
+            });
+        }
+    });
 </script>
+
 @endpush

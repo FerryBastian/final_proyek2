@@ -68,7 +68,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('mapel.store') }}" method="POST">
+                            <form id="mapel-form" action="{{ route('mapel.store') }}" method="POST">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-12">
@@ -124,6 +124,9 @@
 </script>
 @endif
 
+<!-- Import SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script type="text/javascript">
     // Konfirmasi Hapus Data
     $('.show_confirm').click(function(event) {
@@ -140,6 +143,34 @@
                 form.submit();
             }
         });
+    });
+
+    // Menampilkan SweetAlert jika ada field kosong saat form disubmit
+    $('#mapel-form').submit(function(event) {
+        let isValid = true;
+        let missingFields = [];
+
+        // Reset all previous error styles
+        $('#nama_mapel, #jurusan_id').removeClass('is-invalid'); // Reset the invalid class for previous errors
+
+        // Periksa apakah ada field yang kosong
+        $('#nama_mapel, #jurusan_id').each(function() {
+            if ($(this).val().trim() === "") {
+                isValid = false;
+                missingFields.push($(this).prev('label').text());
+                $(this).addClass('is-invalid'); // Menambahkan class is-invalid untuk menandai error
+            }
+        });
+
+        if (!isValid) {
+            event.preventDefault(); // Mencegah form untuk disubmit jika ada field kosong
+            Swal.fire({
+                title: 'Error!',
+                text: 'Field berikut harus diisi: ' + missingFields.join(', '),
+                icon: 'error',
+                confirmButtonText: 'Tutup'
+            });
+        }
     });
 </script>
 @endpush

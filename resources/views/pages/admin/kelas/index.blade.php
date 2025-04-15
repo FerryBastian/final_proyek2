@@ -10,7 +10,9 @@
                 <div class="card">
                     <div class="card-header d-flex justify-content-between">
                         <h4>List Kelas</h4>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Kelas</button>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                            <i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Kelas
+                        </button>
                     </div>
                     <div class="card-body">
                         @if ($message = Session::get('success'))
@@ -41,11 +43,15 @@
                                         <td>{{ $data->guru->nama }}</td>
                                         <td>
                                             <div class="d-flex">
-                                                <a href="{{ route('kelas.edit', $data->id) }}" class="btn btn-success btn-sm" style="margin-right: 8px"><i class="nav-icon fas fa-edit"></i> &nbsp; Edit</a>
+                                                <a href="{{ route('kelas.edit', $data->id) }}" class="btn btn-success btn-sm" style="margin-right: 8px">
+                                                    <i class="nav-icon fas fa-edit"></i> &nbsp; Edit
+                                                </a>
                                                 <form method="POST" action="{{ route('kelas.destroy', $data->id) }}">
                                                     @csrf
                                                     @method('delete')
-                                                    <button class="btn btn-danger btn-sm show_confirm" data-toggle="tooltip" style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
+                                                    <button class="btn btn-danger btn-sm show_confirm" data-toggle="tooltip" style="margin-left: 8px">
+                                                        <i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus
+                                                    </button>
                                                 </form>
                                             </div>
                                         </td>
@@ -69,7 +75,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('kelas.store') }}" method="POST">
+                            <form id="kelas-form" action="{{ route('kelas.store') }}" method="POST">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-12">
@@ -111,13 +117,14 @@
                                 </div>
                                 <div class="modal-footer bg-whitesmoke br">
                                     <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Tutup</button>
-                                    <button type="submit" class="btn btn-primary">Simpan</button>
+                                    <button type="submit" id="btn-simpan" class="btn btn-primary">Simpan</button>
                                 </div>
                             </form>
                         </div>
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -133,21 +140,55 @@
 </script>
 @endif
 
+<!-- Import SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script type="text/javascript">
+    // Menggunakan SweetAlert untuk konfirmasi hapus
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
         event.preventDefault();
-        swal({
-            title: `Yakin ingin menghapus data ini?`,
+        Swal.fire({
+            title: 'Yakin ingin menghapus data ini?',
             text: "Data akan terhapus secara permanen!",
-            icon: "warning",
-            buttons: true,
-            dangerMode: true,
-        }).then((willDelete) => {
-            if (willDelete) {
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Hapus!',
+            cancelButtonText: 'Batal',
+            dangerMode: true
+        }).then((result) => {
+            if (result.isConfirmed) {
                 form.submit();
             }
         });
+    });
+
+    // Menampilkan SweetAlert jika ada field kosong saat form disubmit
+    $('#kelas-form').submit(function(event) {
+        let isValid = true;
+        let missingFields = [];
+
+        // Reset all previous error styles
+        $('#nama_kelas, #guru_id, #jurusan_id').removeClass('is-invalid'); // Reset the invalid class for previous errors
+
+        // Periksa apakah ada field yang kosong
+        $('#nama_kelas, #guru_id, #jurusan_id').each(function() {
+            if ($(this).val().trim() === "") {
+                isValid = false;
+                missingFields.push($(this).prev('label').text());
+                $(this).addClass('is-invalid'); // Menambahkan class is-invalid untuk menandai error
+            }
+        });
+
+        if (!isValid) {
+            event.preventDefault(); // Mencegah form untuk disubmit jika ada field kosong
+            Swal.fire({
+                title: 'Error!',
+                text: 'Field berikut harus diisi: ' + missingFields.join(', '),
+                icon: 'error',
+                confirmButtonText: 'Tutup'
+            });
+        }
     });
 </script>
 @endpush

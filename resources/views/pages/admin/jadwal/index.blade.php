@@ -3,6 +3,8 @@
 @section('title', 'List Jadwal')
 
 @push('style')
+<!-- Include SweetAlert2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.18/dist/sweetalert2.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.37/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
 @endpush
 
@@ -74,12 +76,12 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">Tambah Jadwal</h5>
-                            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('jadwal.store') }}" method="POST">
+                            <form id="jadwal-form" action="{{ route('jadwal.store') }}" method="POST">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-12">
@@ -97,7 +99,7 @@
                                         @endif
                                         <div class="form-group">
                                             <label for="mapel_id">Mata Pelajaran</label>
-                                            <select id="mapel_id" name="mapel_id" class="select2 form-control">
+                                            <select id="mapel_id" name="mapel_id" class="select2 form-control @error('mapel_id') is-invalid @enderror">
                                                 <option value="">-- Pilih Mata Pelajaran --</option>
                                                 @foreach ($mapel as $data)
                                                 <option value="{{ $data->id }}">{{ $data->nama_mapel }}</option>
@@ -106,7 +108,7 @@
                                         </div>
                                         <div class="form-group">
                                             <label for="kelas_id">Kelas</label>
-                                            <select id="kelas_id" name="kelas_id" class="select2 form-control">
+                                            <select id="kelas_id" name="kelas_id" class="select2 form-control @error('kelas_id') is-invalid @enderror">
                                                 <option value="">-- Pilih Kelas --</option>
                                                 @foreach ($kelas as $data)
                                                 <option value="{{ $data->id }}">{{ $data->nama_kelas }}</option>
@@ -115,7 +117,7 @@
                                         </div>
                                         <div class="form-group">
                                             <label for="hari">Hari</label>
-                                            <select id="hari" name="hari" class="select2 form-control">
+                                            <select id="hari" name="hari" class="select2 form-control @error('hari') is-invalid @enderror">
                                                 <option value="">-- Pilih Hari --</option>
                                                 <option value="senin">Senin</option>
                                                 <option value="selasa">Selasa</option>
@@ -157,37 +159,62 @@
 </script>
 @endif
 
+<!-- Include SweetAlert2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.18/dist/sweetalert2.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.37/js/bootstrap-datetimepicker.min.js"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment.min.js"></script>
 
 <script type="text/javascript">
+    // Konfirmasi sebelum menghapus data
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
         event.preventDefault();
-        swal({
-            title: `Yakin ingin menghapus data ini?`,
+        Swal.fire({
+            title: 'Yakin ingin menghapus data ini?',
             text: "Data akan terhapus secara permanen!",
-            icon: "warning",
-            buttons: true,
-            dangerMode: true,
-        }).then((willDelete) => {
-            if (willDelete) {
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Hapus!',
+            cancelButtonText: 'Batal',
+            dangerMode: true
+        }).then((result) => {
+            if (result.isConfirmed) {
                 form.submit();
             }
         });
     });
-</script>
 
-<script>
-    $('#time1').datetimepicker({
-        format: 'HH:mm:ss'
+    // Validasi form untuk memastikan tidak ada field yang kosong
+    $('#jadwal-form').submit(function(event) {
+        var valid = true;
+
+        // Reset class error sebelumnya
+        $('#jadwal-form input, #jadwal-form select').removeClass('is-invalid');
+
+        // Cek setiap field untuk melihat apakah kosong
+        $('#jadwal-form input, #jadwal-form select').each(function() {
+            if ($(this).val() === "" || $(this).val() === null) {
+                $(this).addClass('is-invalid'); // Tambahkan class 'is-invalid' jika field kosong
+                valid = false;
+            }
+        });
+
+        // Jika ada field kosong, tampilkan alert dan cegah form submit
+        if (!valid) {
+            event.preventDefault();
+            Swal.fire({
+                icon: 'error',
+                title: 'Error!',
+                text: 'Harap lengkapi semua field yang diperlukan.'
+            });
+        }
+    });
+
+    // Inisialisasi datetimepicker
+    $('#time1, #time2').datetimepicker({
+        format: 'HH:mm:ss',
+        use24hours: true,
+        stepping: 15, // Langkah waktu 15 menit
     });
 </script>
-
-<script>
-    $('#time2').datetimepicker({
-        format: 'HH:mm:ss'
-    });
-</script>
-
 @endpush

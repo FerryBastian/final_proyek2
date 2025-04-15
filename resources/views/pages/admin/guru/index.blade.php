@@ -10,7 +10,9 @@
                 <div class="card">
                     <div class="card-header d-flex justify-content-between">
                         <h4>List Guru</h4>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Guru</button>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                            <i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Data Guru
+                        </button>
                     </div>
                     <div class="card-body">
                         @if ($message = Session::get('success'))
@@ -67,12 +69,12 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">Tambah Data Guru</h5>
-                            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('guru.store') }}" method="POST" enctype="multipart/form-data">
+                            <form id="guru-form" action="{{ route('guru.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-12">
@@ -107,7 +109,7 @@
                                             <select id="mapel_id" name="mapel_id" class="select2 form-control @error('mapel_id') is-invalid @enderror">
                                                 <option value="">-- Pilih Mapel --</option>
                                                 @foreach ($mapel as $data)
-                                                <option value="{{ $data->id }}">{{ $data->nama_mapel }}</option>
+                                                <option value="{{ $data->id }}" {{ old('mapel_id') == $data->id ? 'selected' : '' }}>{{ $data->nama_mapel }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -128,7 +130,7 @@
                                 </div>
                                 <div class="modal-footer br">
                                     <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Tutup</button>
-                                    <button type="submit" class="btn btn-primary">Simpan</button>
+                                    <button type="submit" id="submit-btn" class="btn btn-primary">Simpan</button>
                                 </div>
                             </form>
                         </div>
@@ -151,21 +153,52 @@
 </script>
 @endif
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script type="text/javascript">
+    // Konfirmasi sebelum menghapus data
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
         event.preventDefault();
-        swal({
-            title: `Yakin ingin menghapus data ini?`,
+        Swal.fire({
+            title: 'Yakin ingin menghapus data ini?',
             text: "Data akan terhapus secara permanen!",
-            icon: "warning",
-            buttons: true,
-            dangerMode: true,
-        }).then((willDelete) => {
-            if (willDelete) {
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Hapus!',
+            cancelButtonText: 'Batal',
+            dangerMode: true
+        }).then((result) => {
+            if (result.isConfirmed) {
                 form.submit();
             }
         });
+    });
+
+    // Validasi form dan mencegah submit jika ada field yang kosong
+    $('#guru-form').submit(function(event) {
+        var valid = true;
+
+        // Reset class error sebelumnya
+        $('#guru-form input, #guru-form textarea, #guru-form select').removeClass('is-invalid');
+
+        // Cek setiap field untuk melihat apakah kosong
+        $('#guru-form input, #guru-form textarea, #guru-form select').each(function() {
+            if ($(this).val() === "" || $(this).val() === null) {
+                $(this).addClass('is-invalid'); // Tambahkan class 'is-invalid' jika field kosong
+                valid = false;
+            }
+        });
+
+        // Jika ada field kosong, tampilkan alert dan cegah form submit
+        if (!valid) {
+            event.preventDefault();
+            Swal.fire({
+                icon: 'error',
+                title: 'Error!',
+                text: 'Harap lengkapi semua field yang diperlukan.'
+            });
+        }
     });
 </script>
 @endpush

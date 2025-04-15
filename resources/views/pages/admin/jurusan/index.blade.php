@@ -73,7 +73,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('jurusan.store') }}" method="POST">
+                            <form id="jurusan-form" action="{{ route('jurusan.store') }}" method="POST">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-12">
@@ -123,23 +123,51 @@
 </script>
 @endif
 
+<!-- SweetAlert2 Script -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script type="text/javascript">
     // Konfirmasi Hapus Data
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
         event.preventDefault();
-        swal({
-                title: `Yakin ingin menghapus data ini?`,
-                text: "Data akan terhapus secara permanen!",
-                icon: "warning",
-                buttons: true,
-                dangerMode: true,
-            })
-            .then((willDelete) => {
-                if (willDelete) {
-                    form.submit();
-                }
+        Swal.fire({
+            title: 'Yakin ingin menghapus data ini?',
+            text: "Data akan terhapus secara permanen!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, hapus!',
+            cancelButtonText: 'Batal',
+            dangerMode: true,
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();
+            }
+        });
+    });
+
+    // Validasi form sebelum disubmit
+    $('#jurusan-form').submit(function(event) {
+        var valid = true;
+
+        // Reset class error sebelumnya
+        $('#jurusan-form input').removeClass('is-invalid');
+
+        // Cek apakah input nama_jurusan kosong
+        if ($('#nama_jurusan').val().trim() === "") {
+            $('#nama_jurusan').addClass('is-invalid');
+            valid = false;
+        }
+
+        // Jika ada error, tampilkan alert dan cegah form disubmit
+        if (!valid) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Error!',
+                text: 'Nama Jurusan harus diisi!',
+                icon: 'error',
             });
+        }
     });
 </script>
 @endpush

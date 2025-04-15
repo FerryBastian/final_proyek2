@@ -76,7 +76,7 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">&times;</button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('user.store') }}" method="POST">
+                            <form id="user-form" action="{{ route('user.store') }}" method="POST">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-12">
@@ -111,7 +111,7 @@
                                 </div>
                                 <div class="modal-footer br">
                                     <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Tutup</button>
-                                    <button type="submit" class="btn btn-primary">Simpan</button>
+                                    <button type="submit" class="btn btn-primary" id="submit-btn">Simpan</button>
                                 </div>
                             </form>
                         </div>
@@ -133,38 +133,58 @@
 </script>
 @endif
 
-<script type="text/javascript">
-    $('.show_confirm').click(function(event) {
-        var form = $(this).closest("form");
-        event.preventDefault();
-        swal({
-            title: `Yakin ingin menghapus data ini?`,
-            text: "Data akan terhapus secara permanen!",
-            icon: "warning",
-            buttons: true,
-            dangerMode: true,
-        }).then((willDelete) => {
-            if (willDelete) {
-                form.submit();
-            }
-        });
-    });
-</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<script>
-    $(document).ready(function() {
-        $('#roles').change(function() {
-            var kel = $('#roles option:selected').val();
-            if (kel == "guru") {
-                $("#noId").html('<label for="nip">NIP guru</label><input id="nip" type="text" onkeypress="return inputAngka(event)" placeholder="NIP Guru" class="form-control" name="nip" autocomplete="off">');
-            } else if (kel == "siswa") {
-                $("#noId").html('<label for="nis">NIS Siswa</label><input id="nis" type="text" placeholder="NIS Siswa" class="form-control" name="nis" autocomplete="off">');
-            } else if (kel == "admin") {
-                $("#noId").html('<label for="name">Nama Admin</label><input id="name" type="text" placeholder="Nama admin" class="form-control" name="name" autocomplete="off">');
-            } else {
-                $("#noId").html("")
-            }
-        });
+<script type="text/javascript">
+    // Validasi Form dan konfirmasi submit
+    $('#submit-btn').click(function(event) {
+        event.preventDefault(); // Mencegah form submit langsung
+
+        // Reset is-invalid class sebelum memulai validasi
+        $('#email').removeClass('is-invalid');
+        $('#roles').removeClass('is-invalid');
+
+        var errorMessages = [];
+        var emptyFields = [];
+
+        // Ambil value dari field
+        var email = $('#email').val();
+        var roles = $('#roles').val();
+
+        // Cek jika ada field yang kosong
+        if (email === "") {
+            emptyFields.push("Email");
+            $('#email').addClass('is-invalid');  // Menambahkan class is-invalid pada field yang kosong
+        }
+        if (roles === "") {
+            emptyFields.push("Roles");
+            $('#roles').addClass('is-invalid');  // Menambahkan class is-invalid pada field yang kosong
+        }
+
+        // Jika ada field yang kosong, tampilkan pesan SweetAlert yang spesifik
+        if (emptyFields.length > 0) {
+            var message = "Tolong isi field berikut: " + emptyFields.join(", ");
+            Swal.fire({
+                icon: 'error',
+                title: 'Oops...',
+                text: message,
+            });
+        } else {
+            // Jika semua field sudah diisi, submit form
+            Swal.fire({
+                title: 'Apakah kamu yakin?',
+                text: "Data akan disimpan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, simpan!',
+                cancelButtonText: 'Batal',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Submit form
+                    $('#user-form').submit();
+                }
+            });
+        }
     });
 </script>
 
