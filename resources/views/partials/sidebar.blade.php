@@ -10,9 +10,9 @@
                         <p style="font-family: 'Times New Roman', Times, serif; font-weight:bold; font-size:20px ">SMAN
                                 1 PARMAKSIAN
                         </p>
-                </div>
+                </div> 
                 <div class="sidebar-brand sidebar-brand-sm">
-                        <a href="#">{{ strtoupper(substr(config('app.name'), 0, 2)) }}</a>
+                        <a href="#">{{ strtoupper(substr(config(''), 0, 2)) }}SMA</a>
                 </div>
                 <ul class="sidebar-menu">
                         @if (Auth::check() && Auth::user()->roles == 'admin')
@@ -54,7 +54,7 @@
                         </li>
 
                         <li class="{{ request()->routeIs('galeri.*') ? 'active' : '' }}"><a class="nav-link"
-                                        href="{{ route('galeri.index') }}"><i class="fas fa-calendar"></i>
+                                        href="{{ route('galeri.index') }}"><i class="fas fa-image"></i>
                                         <span>Galeri</span></a></li>
 
                         {{-- <li class="nav-item dropdown">
