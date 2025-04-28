@@ -15,9 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('description');
+            $table->biginteger('user_id')->unsigned()->nullable();
             $table->date('date');
             $table->string('photo');
             $table->timestamps();
+
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+
         });
     }
 

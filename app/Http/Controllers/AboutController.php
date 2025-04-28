@@ -11,8 +11,8 @@ class AboutController extends Controller
     // Untuk form Blade
     public function index()
     {
-        $about = About::latest()->first();
-        return view('about.index', compact('about'));
+        $about = About::first();
+        return response()->json($about);
     }
 
     public function store(Request $request)

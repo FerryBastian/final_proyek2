@@ -5,6 +5,13 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HeroController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\AktivitasController;
+use App\Http\Controllers\PrestasiAkademikController;
+use App\Http\Controllers\PrestasiNonAkademikController;
+use App\Models\PrestasiAkademik;
+use App\Models\PrestasiNonAkademik;
+
+
 
 
 
@@ -27,4 +34,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::get('heroes', [HeroController::class, 'index']);
 Route::get('/news', [NewsController::class, 'index']);
 Route::get('/about', [AboutController::class, 'apiGet']);
+Route::get('/prestasi', [PrestasiAkademikController::class, 'index']);
+Route::get('/prestasiNon', [PrestasiNonAkademikController::class, 'index']);
 
+Route::get('/aktivitas', [AktivitasController::class, 'index']);

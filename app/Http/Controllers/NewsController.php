@@ -42,7 +42,7 @@ class NewsController extends Controller
             'date' => $request->date,
             'photo' => $photoPath,
         ]);
+        return redirect('/guest/home')->with('success', 'Berita berhasil ditambahkan!');
 
-        return redirect()->route('home')->with('success', 'Berita berhasil dibuat!');
     }
 }

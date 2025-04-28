@@ -13,6 +13,7 @@ class HeroController extends Controller
     {
         $heroes = Hero::all();  // Ambil semua data sambutan
         return response()->json($heroes);  // Kembalikan data dalam format JSON
+        
     }
 
     // Menampilkan form create
@@ -40,6 +41,7 @@ class HeroController extends Controller
             'message' => $request->message,
             'photo' => $photoPath,
         ]);
-        return back()->with('success', 'Sambutan Kepala Sekolah berhasil dibuat!');
+        return redirect('/guest/home')->with('success', 'Aktivitas berhasil ditambahkan!');
+
     }
 }

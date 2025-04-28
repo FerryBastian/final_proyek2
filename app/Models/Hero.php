@@ -11,7 +11,7 @@ class Hero extends Model
 
     protected $table = 'heroes'; // Sesuaikan dengan nama tabel di database
 
-    protected $fillable = [
+    protected $fillable = [ 
         'photo', 'message', 'headmaster_name'
     ];
 }

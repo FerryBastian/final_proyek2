@@ -14,9 +14,12 @@ return new class extends Migration
         Schema::create('heroes', function (Blueprint $table) {
             $table->id();
             $table->string('headmaster_name');
+            $table->biginteger('user_id')->unsigned()->nullable();
             $table->text('message');
             $table->string('photo');
             $table->timestamps();
+
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

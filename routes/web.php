@@ -18,6 +18,8 @@ use App\Http\Controllers\GuestController;
 use App\Http\Controllers\HeroController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\AktivitasController;
+use App\Models\Aktivitas;
 
 
 /*
@@ -105,6 +107,9 @@ Route::group(['middleware' => ['auth', 'checkRole:admin']], function () {
     Route::resource('jadwal', JadwalController::class);
     Route::resource('pengumuman', PengumumanController::class);
     Route::resource('galeri', GaleriController::class);
+    Route::resource('aktivitas', AktivitasController::class);
+
+
 });
 // Menambahkan route untuk guest
 Route::get('/guest/home', [GuestController::class, 'home'])->name('pages.guest.home.index');
@@ -121,10 +126,18 @@ Route::get('/guest/home/create', function () {
 Route::get('/guest/home/createNews', function () {
     return view('pages.admin.guest.home.createNews');
 })->name('home.createNews');
+
 Route::get('/guest/tentang/create', function () {
     return view('pages.admin.guest.tentang.create');
 })->name('tentang.create');
 
+Route::get('/guest/prestasi/create/prestasi/akademik', function () {
+    return view('pages.admin.guest.galeri.createAkam');
+})->name('prestasi.create.prestasi.akademik');
+
+Route::get('/guest/prestasi/create/prestasi/non-akademik', function () {
+    return view('pages.admin.guest.galeri.createNakam');
+})->name('prestasi.create.prestasi.non-akademik');
 
 Route::post('/home/storeHero', [HeroController::class, 'store'])->name('home.storeHero');
 Route::post('/home/store', [NewsController::class, 'store'])->name('home.store');
@@ -134,6 +147,23 @@ Route::post('/about', [AboutController::class, 'store']);
 
 
 
+use App\Http\Controllers\PrestasiAkademikController;
+
+// Routing untuk menampilkan form tambah data
+Route::get('/prestasi-akademik/create', [PrestasiAkademikController::class, 'create'])->name('prestasi-akademik.create');
+
+// Routing untuk menyimpan data
+Route::post('/prestasi-akademik', [PrestasiAkademikController::class, 'store'])->name('prestasi-akademik.store');
+
+
+// Routing untuk menampilkan daftar prestasi akademik (halaman index)
+Route::get('/guest/prestasi', [PrestasiAkademikController::class, 'index'])->name('guest.prestasi.index');
+
+
+use App\Http\Controllers\PrestasiNonAkademikController;
+
+Route::resource('prestasi-non-akademik', PrestasiNonAkademikController::class);
+Route::get('/guest/prestasi/non-akademik', [PrestasiNonAkademikController::class, 'index'])->name('prestasi-non-akademik.index');
 
 
 
