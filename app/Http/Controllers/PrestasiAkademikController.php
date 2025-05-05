@@ -9,18 +9,25 @@ use App\Models\PrestasiNonAkademik; // Menambahkan impor untuk model PrestasiNon
 
 class PrestasiAkademikController extends Controller
 {
-    public function index()
-    {
-        // Ambil semua data prestasi akademik dari database
-        $prestasi = PrestasiAkademik::all();
-        $prestasiNon = PrestasiNonAkademik::all();  // Ambil data prestasi non-akademik
+    public function index(Request $request)
+{
+    // Ambil data prestasi akademik dan prestasi non-akademik
+    $prestasi = PrestasiAkademik::all();
+    $prestasiNon = PrestasiNonAkademik::all();
 
-        // Kirim data dalam bentuk JSON
+    // Cek jika permintaan berasal dari API (untuk JSON) atau browser (untuk Blade)
+    if ($request->wantsJson()) {
+        // Kembalikan JSON untuk API
         return response()->json([
             'prestasi' => $prestasi,
             'prestasiNon' => $prestasiNon,
         ]);
     }
+
+    // Kembalikan tampilan Blade jika permintaan dari browser
+    return view('pages.admin.guest.galeri.index', compact('prestasi', 'prestasiNon'));
+}
+
 
 
 

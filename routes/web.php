@@ -83,6 +83,7 @@ Route::group(['middleware' => ['auth', 'checkRole:guru']], function () {
     Route::get('/guru/galeri', [GaleriController::class, 'guru'])->name('guru.galeri');
     Route::get('/galeri.download/{id}', [GaleriController::class, 'downloadGaleri'])->name('guru.galeri.download');
 });
+
 Route::group(['middleware' => ['auth', 'checkRole:siswa']], function () {
     Route::get('/siswa/dashboard', [HomeController::class, 'siswa'])->name('siswa.dashboard');
     Route::get('/siswa/materi', [MateriController::class, 'siswa'])->name('siswa.materi');

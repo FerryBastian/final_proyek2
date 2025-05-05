@@ -73,21 +73,23 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">Tambah User</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">&times;</button>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
                         </div>
                         <div class="modal-body">
-                            <form id="user-form" action="{{ route('user.store') }}" method="POST">
+                            <form action="{{ route('user.store') }}" method="POST">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-12">
                                         @if ($errors->any())
                                         <div class="alert alert-danger alert-dismissible show fade">
                                             <div class="alert-body">
-                                                <button class="btn-close" data-bs-dismiss="alert">
+                                                <button class="close" data-dismiss="alert">
                                                     <span>&times;</span>
                                                 </button>
-                                                @foreach ($errors->all() as $error)
-                                                <p>{{ $error }}</p>
+                                                @foreach ($errors->all() as $error )
+                                                {{ $error }}
                                                 @endforeach
                                             </div>
                                         </div>
@@ -101,17 +103,17 @@
                                             <label for="roles">Roles</label>
                                             <select id="roles" name="roles" class="select2 form-control @error('roles') is-invalid @enderror">
                                                 <option value="">-- Pilih Roles --</option>
-                                                <option value="admin" {{ old('roles') == 'admin' ? 'selected' : '' }}>Admin</option>
-                                                <option value="guru" {{ old('roles') == 'guru' ? 'selected' : '' }}>Guru</option>
-                                                <option value="siswa" {{ old('roles') == 'siswa' ? 'selected' : '' }}>Siswa</option>
+                                                <option value="admin">Admin</option>
+                                                <option value="guru">Guru</option>
+                                                <option value="siswa">Siswa</option>
                                             </select>
                                         </div>
                                         <div class="form-group" id="noId"></div>
                                     </div>
                                 </div>
-                                <div class="modal-footer br">
-                                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Tutup</button>
-                                    <button type="submit" class="btn btn-primary" id="submit-btn">Simpan</button>
+                                <div class="modal- br">
+                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Tutup</button>
+                                    <button type="submit" class="btn btn-primary">Simpan</button>
                                 </div>
                             </form>
                         </div>
@@ -134,6 +136,23 @@
 @endif
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $(document).ready(function() {
+        $('#roles').change(function() {
+            var kel = $('#roles option:selected').val();
+            if (kel == "guru") {
+                $("#noId").html('<label for="nip">NIP guru</label><input id="nip" type="text" onkeypress="return inputAngka(event)" placeholder="NIP Guru" class="form-control" name="nip" autocomplete="off">');
+            } else if (kel == "siswa") {
+                $("#noId").html(`<label for="nis">NIS Siswa</label><input id="nis" type="text" placeholder="NIS Siswa" class="form-control" name="nis" autocomplete="off">`);
+            } else if (kel == "admin") {
+                $("#noId").html(`<label for="name">Nama Admin</label><input id="name" type="text" placeholder="Nama admin" class="form-control" name="name" autocomplete="off">`);
+            } else {
+                $("#noId").html("")
+            }
+        });
+    });
+
+</script>
 
 <script type="text/javascript">
     // Validasi Form dan konfirmasi submit

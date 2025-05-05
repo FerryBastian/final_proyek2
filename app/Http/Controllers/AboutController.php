@@ -21,11 +21,11 @@ class AboutController extends Controller
             'deskripsi' => 'required|string',
         ]);
 
-        About::create([
+        About::create([ 
             'deskripsi' => $request->deskripsi,
         ]);
 
-        return redirect()->back()->with('success', 'Deskripsi berhasil disimpan!');
+        return redirect('/guest/tentang')->with('success', 'Deskripsi berhasil disimpan!');
     }
 
     // Untuk React

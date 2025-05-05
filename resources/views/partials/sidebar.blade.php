@@ -118,6 +118,9 @@
                         <li class="{{ request()->routeIs('galeri.*') ? 'active' : '' }}"><a class="nav-link"
                                         href="{{ route('guru.galeri') }}"><i class="fas fa-list"></i>
                                         <span>Galeri</span></a></li>
+                        <li class="{{ request()->routeIs('kuis.*') ? 'active' : '' }}"><a class="nav-link"
+                                        href=""><i class="fas fa-list"></i>
+                                        <span>Kuis</span></a></li>
 
                         @elseif (Auth::check() && Auth::user()->roles == 'siswa')
                         <li class="{{ request()->routeIs('siswa.dashboard.*') ? 'active' : '' }}"><a class="nav-link"
@@ -135,6 +138,9 @@
                         <li class="{{ request()->routeIs('galeri.*') ? 'active' : '' }}"><a class="nav-link"
                                         href="{{ route('siswa.galeri') }}"><i class="fas fa-list"></i>
                                         <span>Galeri</span></a></li>
+                        <li class="{{ request()->routeIs('kuis.*') ? 'active' : '' }}"><a class="nav-link"
+                                        href=""><i class="fas fa-list"></i>
+                                        <span>Kuis</span></a></li>
                         @endif
 
 
