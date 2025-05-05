@@ -83,7 +83,6 @@ Route::group(['middleware' => ['auth', 'checkRole:guru']], function () {
     Route::get('/guru/galeri', [GaleriController::class, 'guru'])->name('guru.galeri');
     Route::get('/galeri.download/{id}', [GaleriController::class, 'downloadGaleri'])->name('guru.galeri.download');
 });
-
 Route::group(['middleware' => ['auth', 'checkRole:siswa']], function () {
     Route::get('/siswa/dashboard', [HomeController::class, 'siswa'])->name('siswa.dashboard');
     Route::get('/siswa/materi', [MateriController::class, 'siswa'])->name('siswa.materi');
@@ -143,9 +142,17 @@ Route::get('/guest/prestasi/create/prestasi/non-akademik', function () {
 Route::post('/home/storeHero', [HeroController::class, 'store'])->name('home.storeHero');
 Route::post('/home/store', [NewsController::class, 'store'])->name('home.store');
 
-Route::get('/about', [AboutController::class, 'index']);
-Route::post('/about', [AboutController::class, 'store']);
+// Route::get('/about', [AboutController::class, 'index']);
+// Route::post('/about', [AboutController::class, 'store']);
 
+Route::get('/about', [AboutController::class, 'index'])->name('about.index');
+Route::get('/about/create', [AboutController::class, 'create'])->name('about.create');
+Route::post('/about', [AboutController::class, 'store'])->name('about.store');
+Route::get('/about/{id}/edit', [AboutController::class, 'edit'])->name('about.edit');
+Route::put('/about/{id}', [AboutController::class, 'update'])->name('about.update');
+
+// Proses hapus
+Route::delete('/about/{id}', [AboutController::class, 'destroy'])->name('about.destroy');
 
 
 use App\Http\Controllers\PrestasiAkademikController;
