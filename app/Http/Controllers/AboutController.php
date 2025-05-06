@@ -57,13 +57,13 @@ class AboutController extends Controller
         return redirect()->route('about.index')->with('success', 'Data berhasil diupdate');
     }
 
-    public function destroy($id)
-    {
-        $about = About::findOrFail($id);
-        $about->delete();
+        public function destroy($id)
+        {
+            $about = About::findOrFail($id);
+            $about->delete();
 
-        return redirect()->route('about.index')->with('success', 'Data berhasil dihapus');
-    }
+            return redirect()->route('about.index')->with('success', 'Data berhasil dihapus');
+        }
 
     // Untuk React
     public function apiGet()

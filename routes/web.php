@@ -163,17 +163,28 @@ Route::get('/prestasi-akademik/create', [PrestasiAkademikController::class, 'cre
 // Routing untuk menyimpan data
 Route::post('/prestasi-akademik', [PrestasiAkademikController::class, 'store'])->name('prestasi-akademik.store');
 
-
 // Routing untuk menampilkan daftar prestasi akademik (halaman index)
 Route::get('/guest/prestasi', [PrestasiAkademikController::class, 'index'])->name('guest.prestasi.index');
+
+// Halaman form edit
+Route::get('/prestasi-akademik/{id}/edit', [PrestasiAkademikController::class, 'edit'])->name('prestasi-akademik.edit');
+
+// Proses update data
+Route::put('/prestasi-akademik/{id}', [PrestasiAkademikController::class, 'update'])->name('prestasi-akademik.update');
+
+// Proses hapus data
+Route::delete('/prestasi-akademik/{id}', [PrestasiAkademikController::class, 'destroy'])->name('prestasi-akademik.destroy');
 
 
 use App\Http\Controllers\PrestasiNonAkademikController;
 
 Route::resource('prestasi-non-akademik', PrestasiNonAkademikController::class);
-Route::get('/guest/prestasi/non-akademik', [PrestasiNonAkademikController::class, 'index'])->name('prestasi-non-akademik.index');
+// Route::get('/guest/prestasi/non-akademik', action: [PrestasiNonAkademikController::class, 'index'])->name('prestasi-non-akademik.index');
 
 
 
 
+
+use App\Http\Controllers\FasilitasController;
+Route::get('/fasilitas/create', [FasilitasController::class, 'create'])->name('fasilitas.create');
 

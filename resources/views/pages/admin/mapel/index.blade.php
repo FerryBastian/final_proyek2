@@ -132,17 +132,21 @@
     $('.show_confirm').click(function(event) {
         var form = $(this).closest("form");
         event.preventDefault();
-        swal({
-            title: `Yakin ingin menghapus data ini?`,
-            text: "Data akan terhapus secara permanen!",
-            icon: "warning",
-            buttons: true,
-            dangerMode: true,
-        }).then((willDelete) => {
-            if (willDelete) {
-                form.submit();
-            }
-        });
+        Swal.fire({
+    title: 'Yakin ingin menghapus data ini?',
+    text: "Data akan dihapus secara permanen!",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Ya, hapus!',
+    cancelButtonText: 'Batal'
+}).then((result) => {
+    if (result.isConfirmed) {
+        form.submit();
+    }
+});
+
     });
 
     // Menampilkan SweetAlert jika ada field kosong saat form disubmit
