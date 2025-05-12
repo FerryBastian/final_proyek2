@@ -21,7 +21,7 @@ class CreateSiswasTable extends Migration
             $table->string('telp');
             $table->string('alamat');
             $table->string('foto')->nullable();
-            $table->bigInteger('kelas_id')->unsigned();
+            $table->biginteger('kelas_id')->unsigned();
             $table->timestamps();
 
             // Relation Tables

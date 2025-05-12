@@ -79,7 +79,8 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form id="siswa-form" action="{{ route('siswa.store') }}" method="POST" enctype="multipart/form-data">
+                            <form id="siswa-form" action="{{ route('siswa.store') }}" method="POST"
+                                enctype="multipart/form-data">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-12">
@@ -121,7 +122,8 @@
                                                 class="select2 form-control @error('kelas_id') is-invalid @enderror">
                                                 <option value="">-- Pilih kelas --</option>
                                                 @foreach ($kelas as $data)
-                                                <option value="{{ $data->id }}" {{ old('kelas_id') == $data->id ? 'selected' : '' }}>{{ $data->nama_kelas }}</option>
+                                                <option value="{{ $data->id }}" {{ old('kelas_id')==$data->id ?
+                                                    'selected' : '' }}>{{ $data->nama_kelas }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -131,6 +133,21 @@
                                                 class="form-control @error('alamat') is-invalid @enderror"
                                                 placeholder="{{ __('Alamat') }}">{{ old('alamat') }}</textarea>
                                         </div>
+                                        <!-- Tambahkan setelah input Alamat -->
+                                        <div class="form-group">
+                                            <label for="password">Password</label>
+                                            <input type="password" id="password" name="password"
+                                                class="form-control @error('password') is-invalid @enderror"
+                                                placeholder="Password login siswa">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="password_confirmation">Konfirmasi Password</label>
+                                            <input type="password" id="password_confirmation"
+                                                name="password_confirmation"
+                                                class="form-control @error('password_confirmation') is-invalid @enderror"
+                                                placeholder="Konfirmasi password">
+                                        </div>
+
                                         <div class="form-group">
                                             <label for="foto">Foto Siswa</label>
                                             <div class="input-group">

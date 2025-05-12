@@ -147,7 +147,6 @@
             <img src="assets/logo.png" alt="Logo" class="w-20 mb-4">
             <h2 class="text-xl font-bold">E-LEARNING</h2>
             <h3 class="text-lg">SMAN 1 PARMAKSIAN</h3>
-            <button onclick="toggleSlider()" class="btn-secondary mt-5">REGISTER</button>
           </div>
           <div class="form-panel">
             <h2 class="text-3xl font-bold mb-6">LOGIN</h2> <!-- Increased font size -->

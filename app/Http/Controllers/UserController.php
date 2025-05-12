@@ -39,75 +39,80 @@ class UserController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
-    {
-        $this->validate($request, [
-            'email' => 'required|email|unique:users',
-            'password' => 'required',
-            'roles' => 'required'
-        ], [
-            'email.unique' => 'Email sudah terdaftar',
-        ]);
+   public function store(Request $request)
+{
+    // Validasi input
+    $this->validate($request, [
+        'email' => 'required|email|unique:users',
+        'password' => 'required',
+        'roles' => 'required'
+    ], [
+        'email.unique' => 'Email sudah terdaftar',
+    ]);
 
-        if ($request->roles == 'guru') {
-            $countGuru = Guru::where('nip', $request->nip)->count();
-            $guruId = Guru::where('nip', $request->nip)->get();
-            foreach ($guruId as $val) {
-                $guru = Guru::findOrFail($val->id);
-            }
+    // Proses untuk Guru
+    if ($request->roles == 'guru') {
+        // Cek apakah NIP sudah terdaftar sebagai guru
+        $guru = Guru::where('nip', $request->nip)->first();
 
-            if ($countGuru >= 1) {
-                User::create([
-                    'name' => $guru->nama,
-                    'email' => $request->email,
-                    'password' => Hash::make($request->password),
-                    'roles' => $request->roles,
-                    'nip' => $request->nip
-                ]);
-
-                // Add user id to guru table
-                $guru->user_id = User::where('email', $request->email)->first()->id;
-                $guru->save();
-
-
-                return redirect()->route('user.index')->with('success', 'Data user berhasil ditambahkan');
-            } else {
-                return redirect()->route('user.index')->with('error', 'NIP tidak terdaftar sebagai guru');
-            }
-        } elseif ($request->roles == "siswa") {
-            $countSiswa = Siswa::where('nis', $request->nis)->count();
-            $siswaId = Siswa::where('nis', $request->nis)->get();
-            foreach ($siswaId as $val) {
-                $siswa = Siswa::findOrFail($val->id);
-            }
-
-            if ($countSiswa >= 1) {
-                User::create([
-                    'name' => $siswa->nama,
-                    'email' => $request->email,
-                    'password' => Hash::make($request->password),
-                    'roles' => $request->roles,
-                    'nis' => $request->nis
-                ]);
-
-                // Add user id to siswa table
-                $siswa->user_id = User::where('email', $request->email)->first()->id;
-                $siswa->save();
-
-                return redirect()->route('user.index')->with('success', 'Data user berhasil ditambahkan');
-            } else {
-                return redirect()->route('user.index')->with('error', 'NIS tidak terdaftar sebagai siswa');
-            }
-        } else {
-            User::create([
-                'name' => $request->name,
+        if ($guru) {
+            // Jika NIP terdaftar, buat user baru
+            $user = User::create([
+                'name' => $guru->nama,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
-                'roles' => $request->roles
+                'roles' => $request->roles,
+                'nip' => $request->nip,
             ]);
+
+            // Hubungkan user dengan guru
+            $guru->user_id = $user->id;
+            $guru->save();
+
             return redirect()->route('user.index')->with('success', 'Data user berhasil ditambahkan');
+        } else {
+            return redirect()->route('user.index')->with('error', 'NIP tidak terdaftar sebagai guru');
         }
     }
+
+    // Proses untuk Siswa
+    elseif ($request->roles == "siswa") {
+        // Cek apakah NIS sudah terdaftar sebagai siswa
+        $siswa = Siswa::where('nis', $request->nis)->first();
+
+        if ($siswa) {
+            // Jika NIS terdaftar, buat user baru
+            $user = User::create([
+                'name' => $siswa->nama,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+                'roles' => $request->roles,
+                'nis' => $request->nis,
+            ]);
+
+            // Hubungkan user dengan siswa
+            $siswa->user_id = $user->id;
+            $siswa->save();
+
+            return redirect()->route('user.index')->with('success', 'Data user berhasil ditambahkan');
+        } else {
+            return redirect()->route('user.index')->with('error', 'NIS tidak terdaftar sebagai siswa');
+        }
+    }
+
+    // Proses untuk Admin
+    else {
+        // Untuk admin, langsung buat user baru tanpa tambahan NIP atau NIS
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'roles' => $request->roles
+        ]);
+        return redirect()->route('user.index')->with('success', 'Data user berhasil ditambahkan');
+    }
+}
+
 
     /**
      * Display the specified resource.

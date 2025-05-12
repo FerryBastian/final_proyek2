@@ -19,6 +19,7 @@ use App\Http\Controllers\HeroController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AktivitasController;
+use App\Http\Controllers\FasilitasController;
 use App\Models\Aktivitas;
 
 
@@ -145,6 +146,9 @@ Route::post('/home/store', [NewsController::class, 'store'])->name('home.store')
 
 Route::get('/about', [AboutController::class, 'index']);
 Route::post('/about', [AboutController::class, 'store']);
+
+Route::get('/fasilitas/create', [FasilitasController::class, 'create'])->name('fasilitas.create');
+
 
 
 

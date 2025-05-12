@@ -8,6 +8,8 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
+
 
 class GuruController extends Controller
 {
@@ -31,7 +33,7 @@ class GuruController extends Controller
     public function create()
     {
         abort(404);
-    }
+    }   
 
     /**
      * Store a newly created resource in storage.
@@ -40,37 +42,56 @@ class GuruController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
-    {
+{
+    // Validasi data guru
+    $this->validate($request, [
+        'nama' => 'required',
+        'nip' => 'required|unique:gurus',
+        'no_telp' => 'required',
+        'alamat' => 'required',
+        'mapel_id' => 'required',
+        'foto' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048'
+    ], [
+        'nip.unique' => 'NIP sudah terdaftar',
+    ]);
 
-        $this->validate($request, [
-            'nama' => 'required',
-            'nip' => 'required|unique:gurus',
-            'no_telp' => 'required',
-            'alamat' => 'required',
-            'mapel_id' => 'required',
-            'foto' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048'
-        ], [
-            'nip.unique' => 'NIP sudah terdaftar',
-        ]);
-
-        if(isset($request->foto)){
-            $file = $request->file('foto');
-            $namaFoto = time() . '.' . $file->getClientOriginalExtension();
-            $foto = $file->storeAs('images/guru', $namaFoto, 'public');
-        }
-
-        $guru = new Guru;
-        $guru->nama = $request->nama;
-        $guru->nip = $request->nip;
-        $guru->no_telp = $request->no_telp;
-        $guru->alamat = $request->alamat;
-        $guru->mapel_id = $request->mapel_id;
-        $guru->foto = $foto;
-        $guru->save();
-
-
-        return redirect()->route('guru.index')->with('success', 'Data guru berhasil ditambahkan');
+    // Menyimpan foto jika ada
+    if (isset($request->foto)) {
+        $file = $request->file('foto');
+        $namaFoto = time() . '.' . $file->getClientOriginalExtension();
+        $foto = $file->storeAs('images/guru', $namaFoto, 'public');
     }
+
+    // Menyimpan data guru
+    $guru = new Guru;
+    $guru->nama = $request->nama;
+    $guru->nip = $request->nip;
+    $guru->no_telp = $request->no_telp;
+    $guru->alamat = $request->alamat;
+    $guru->mapel_id = $request->mapel_id;
+    $guru->foto = $foto;
+    $guru->save();
+
+    // Membuat user baru untuk guru dengan password default dan email berdasarkan nama
+    $user = new User;
+    $user->name = $request->nama;
+    
+    // Format email: {nama}@guru.sch.id
+    $email = strtolower(str_replace(' ', '.', $request->nama)) . '@guru.sch.id';
+    $user->email = $email;
+    
+    $user->password = bcrypt('guru123'); // Password default
+    $user->roles = 'guru'; // Menyimpan role guru
+    $user->nip = $request->nip; // Menyimpan NIP
+    $user->save(); // Menyimpan user
+
+    // Menambahkan relasi user_id ke data guru
+    $guru->user_id = $user->id;
+    $guru->save();
+
+    return redirect()->route('guru.index')->with('success', 'Data guru berhasil ditambahkan');
+}
+
 
     /**
      * Display the specified resource.

@@ -4,64 +4,65 @@ namespace App\Http\Controllers;
 
 use App\Models\Kelas;
 use App\Models\Siswa;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
-
+use Illuminate\Support\Str;
 
 class SiswaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index()
     {
-        $siswa = Siswa::OrderBy('nama', 'asc')->get();
+        $siswa = Siswa::orderBy('nama', 'asc')->get();
         $kelas = Kelas::all();
         return view('pages.admin.siswa.index', compact('siswa', 'kelas'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         abort(404);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         try {
-            $this->validate($request, [
+            // Validasi input
+            $request->validate([
                 'nama' => 'required',
-                'nis' => 'required|unique:siswas',
+                'nis' => 'required|unique:siswas|unique:users,nis',
                 'telp' => 'required',
                 'alamat' => 'required',
-                'kelas_id' => 'required',
-                'foto' => 'required|image|mimes:jpeg,png,jpg|max:2048'
+                'kelas_id' => 'required|exists:kelas,id',
+                'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+                'password' => 'required|confirmed|min:6',
             ], [
                 'nis.unique' => 'NIS sudah terdaftar',
-                'kelas_id.unique' => 'Siswa sudah terdaftar di kelas ini',
+                'kelas_id.exists' => 'Kelas tidak valid',
             ]);
-
-            if (isset($request->foto)) {
+    
+            // Simpan foto jika ada
+            $foto = null;
+            if ($request->hasFile('foto')) {
                 $file = $request->file('foto');
                 $namaFoto = time() . '.' . $file->getClientOriginalExtension();
                 $foto = $file->storeAs('images/siswa', $namaFoto, 'public');
             }
-
-            $siswa = new Siswa;
+    
+            // Simpan user untuk login siswa
+            $user = new User();
+            $user->name = $request->nama;
+            $user->email = strtolower(Str::slug($request->nama)) . '@siswa.com';
+            $user->password = Hash::make($request->password);
+            $user->roles = 'siswa';
+            $user->nis = $request->nis;
+            $user->save();
+    
+            // Simpan data siswa
+            $siswa = new Siswa();
+            $siswa->user_id = $user->id;
             $siswa->nama = $request->nama;
             $siswa->nis = $request->nis;
             $siswa->telp = $request->telp;
@@ -69,60 +70,35 @@ class SiswaController extends Controller
             $siswa->kelas_id = $request->kelas_id;
             $siswa->foto = $foto;
             $siswa->save();
-
-            return redirect()->route('siswa.index')->with('success', 'Data siswa berhasil ditambahkan');
-
+    
+            return redirect()->route('siswa.index')->with('success', 'Data siswa & akun berhasil ditambahkan.');
         } catch (\Exception $e) {
-            // Log the error message
-            Log::error('Error while storing siswa: ' . $e->getMessage());
-
-            // Return a response with an error message
-            return redirect()->back()->with('error', 'Terjadi kesalahan saat menyimpan data siswa');
+            Log::error('Error saat menyimpan siswa: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Terjadi kesalahan saat menyimpan data siswa.');
         }
     }
+    
 
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         $id = Crypt::decrypt($id);
         $siswa = Siswa::findOrFail($id);
-
         return view('pages.admin.siswa.profile', compact('siswa'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit($id)
     {
         $id = Crypt::decrypt($id);
         $kelas = Kelas::all();
         $siswa = Siswa::findOrFail($id);
-
         return view('pages.admin.siswa.edit', compact('siswa', 'kelas'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, Siswa $siswa)
     {
         if ($request->nis != $siswa->nis) {
-            $this->validate($request, [
-                'nis' => 'unique:siswas'
+            $request->validate([
+                'nis' => 'unique:siswas|unique:users,nis',
             ], [
                 'nis.unique' => 'NIS sudah terdaftar',
             ]);
@@ -135,37 +111,46 @@ class SiswaController extends Controller
         $siswa->kelas_id = $request->kelas_id;
 
         if ($request->hasFile('foto')) {
-            $lokasi = 'img/siswa/' . $siswa->foto;
+            $lokasi = 'storage/' . $siswa->foto;
             if (File::exists($lokasi)) {
                 File::delete($lokasi);
             }
             $foto = $request->file('foto');
             $namaFoto = time() . '.' . $foto->getClientOriginalExtension();
-            $tujuanFoto = public_path('/img/siswa');
-            $foto->move($tujuanFoto, $namaFoto);
-            $siswa->foto = $namaFoto;
+            $fotoPath = $foto->storeAs('images/siswa', $namaFoto, 'public');
+            $siswa->foto = $fotoPath;
         }
 
-        $siswa->update();
+        $siswa->save();
+
+        // Update juga user jika ingin
+        if ($siswa->user) {
+            $siswa->user->name = $request->nama;
+            $siswa->user->nis = $request->nis;
+            $siswa->user->save();
+        }
 
         return redirect()->route('siswa.index')->with('success', 'Data siswa berhasil diubah');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
-        $siswa = Siswa::find($id);
-        $lokasi = 'img/siswa/' . $siswa->foto;
+        $siswa = Siswa::findOrFail($id);
+
+        // Hapus foto
+        $lokasi = 'storage/' . $siswa->foto;
         if (File::exists($lokasi)) {
             File::delete($lokasi);
         }
 
+        // Hapus user terkait
+        if ($siswa->user) {
+            $siswa->user->delete();
+        }
+
+        // Hapus siswa
         $siswa->delete();
+
         return redirect()->route('siswa.index')->with('success', 'Data siswa berhasil dihapus');
     }
 }
