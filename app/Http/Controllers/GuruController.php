@@ -77,7 +77,7 @@ class GuruController extends Controller
     $user->name = $request->nama;
     
     // Format email: {nama}@guru.sch.id
-    $email = strtolower(str_replace(' ', '.', $request->nama)) . '@guru.sch.id';
+    $email = strtolower(str_replace(' ', '.',    $request->nama)) . '@guru.sch.id';
     $user->email = $email;
     
     $user->password = bcrypt('guru123'); // Password default

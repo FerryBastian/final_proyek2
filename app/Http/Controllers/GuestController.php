@@ -9,6 +9,7 @@ use App\Models\About;
 use App\Models\Aktivitas;
 use App\Models\PrestasiAkademik;
 use App\Models\PrestasiNonAkademik;
+use App\Models\Fasilitas;
 
 
 class GuestController extends Controller
@@ -19,7 +20,7 @@ class GuestController extends Controller
         $news = News::all(); // Mengambil semua data dari tabel heroes
         $aktivitas = Aktivitas::all(); // Tambahkan ini
 
-        return view('pages.admin.guest.home.index', compact('heroes', 'news','aktivitas', ));
+        return view('pages.admin.guest.home.index', compact('heroes', 'news','aktivitas',));
     }
 
     public function tentang()
@@ -30,8 +31,10 @@ class GuestController extends Controller
     
     public function fasilitas()
     {
+        $fasilitas = Fasilitas::all();
+
         // Anda dapat mengganti dengan tampilan yang sesuai
-        return view('pages.admin.guest.fasilitas.index');
+        return view('pages.admin.guest.fasilitas.index', compact('fasilitas'));
     }
     public function galeri()
 {

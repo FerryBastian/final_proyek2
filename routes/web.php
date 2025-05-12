@@ -21,6 +21,8 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AktivitasController;
 use App\Http\Controllers\FasilitasController;
 use App\Models\Aktivitas;
+use App\Http\Controllers\PrestasiAkademikController;
+use App\Http\Controllers\PrestasiNonAkademikController;
 
 
 /*
@@ -109,8 +111,6 @@ Route::group(['middleware' => ['auth', 'checkRole:admin']], function () {
     Route::resource('pengumuman', PengumumanController::class);
     Route::resource('galeri', GaleriController::class);
     Route::resource('aktivitas', AktivitasController::class);
-
-
 });
 // Menambahkan route untuk guest
 Route::get('/guest/home', [GuestController::class, 'home'])->name('pages.guest.home.index');
@@ -143,14 +143,12 @@ Route::get('/guest/prestasi/create/prestasi/non-akademik', function () {
 Route::post('/home/storeHero', [HeroController::class, 'store'])->name('home.storeHero');
 Route::post('/home/store', [NewsController::class, 'store'])->name('home.store');
 
-// Route::get('/about', [AboutController::class, 'index']);
-// Route::post('/about', [AboutController::class, 'store']);
+Route::get('/about', [AboutController::class, 'index']);
+Route::post('/about', [AboutController::class, 'store']);
 
-<<<<<<< HEAD
 Route::get('/fasilitas/create', [FasilitasController::class, 'create'])->name('fasilitas.create');
 
 
-=======
 Route::get('/about', [AboutController::class, 'index'])->name('about.index');
 Route::get('/about/create', [AboutController::class, 'create'])->name('about.create');
 Route::post('/about', [AboutController::class, 'store'])->name('about.store');
@@ -159,10 +157,7 @@ Route::put('/about/{id}', [AboutController::class, 'update'])->name('about.updat
 
 // Proses hapus
 Route::delete('/about/{id}', [AboutController::class, 'destroy'])->name('about.destroy');
->>>>>>> 5c52324bc95114a43a3b90b14c8bdd458d30aed6
 
-
-use App\Http\Controllers\PrestasiAkademikController;
 
 // Routing untuk menampilkan form tambah data
 Route::get('/prestasi-akademik/create', [PrestasiAkademikController::class, 'create'])->name('prestasi-akademik.create');
@@ -183,15 +178,12 @@ Route::put('/prestasi-akademik/{id}', [PrestasiAkademikController::class, 'updat
 Route::delete('/prestasi-akademik/{id}', [PrestasiAkademikController::class, 'destroy'])->name('prestasi-akademik.destroy');
 
 
-use App\Http\Controllers\PrestasiNonAkademikController;
 
 Route::resource('prestasi-non-akademik', PrestasiNonAkademikController::class);
 // Route::get('/guest/prestasi/non-akademik', action: [PrestasiNonAkademikController::class, 'index'])->name('prestasi-non-akademik.index');
 
-
-
-
-
-use App\Http\Controllers\FasilitasController;
 Route::get('/fasilitas/create', [FasilitasController::class, 'create'])->name('fasilitas.create');
-
+Route::resource('fasilitas', FasilitasController::class);
+Route::delete('/fasilitas/{id}', [FasilitasController::class, 'destroy'])->name('fasilitas.destroy');
+Route::get('/fasilitas/{id}/edit', [FasilitasController::class, 'edit'])->name('fasilitas.edit');
+Route::put('/fasilitas/{id}', [FasilitasController::class, 'update'])->name('fasilitas.update');

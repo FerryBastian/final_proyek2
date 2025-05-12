@@ -54,7 +54,7 @@ class SiswaController extends Controller
             // Simpan user untuk login siswa
             $user = new User();
             $user->name = $request->nama;
-            $user->email = strtolower(Str::slug($request->nama)) . '@siswa.com';
+            $user->email = strtolower(Str::slug($request->nama)) . '@siswa.sch.id';
             $user->password = Hash::make($request->password);
             $user->roles = 'siswa';
             $user->nis = $request->nis;
