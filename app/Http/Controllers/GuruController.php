@@ -132,10 +132,11 @@ class GuruController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            'nip' => 'required|unique:gurus'
+            'nip' => 'required|unique:gurus,nip,' . $id,
         ], [
             'nip.unique' => 'NIP sudah terdaftar',
         ]);
+        
 
         $guru = Guru::find($id);
         $guru->nama = $request->input('nama');
