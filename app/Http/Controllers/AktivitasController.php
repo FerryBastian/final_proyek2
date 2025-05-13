@@ -15,7 +15,7 @@ class AktivitasController extends Controller
         return response()->json($aktivitas);
     }
 
-
+    
 
     // Menampilkan form untuk membuat aktivitas baru
     public function create()

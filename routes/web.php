@@ -190,5 +190,6 @@ Route::get('/fasilitas/{id}/edit', [FasilitasController::class, 'edit'])->name('
 Route::put('/fasilitas/{id}', [FasilitasController::class, 'update'])->name('fasilitas.update');
 
 
- Route::get('/alumni', [AlumniController::class, 'index'])->name('pages.guest.alumni.index');
-
+Route::get('/alumni', [AlumniController::class, 'index'])->name('pages.guest.alumni.index');
+Route::get('/alumni/create', [AlumniController::class, 'create'])->name('alumni.create');
+Route::post('/alumni', [AlumniController::class, 'store'])->name('alumni.store');

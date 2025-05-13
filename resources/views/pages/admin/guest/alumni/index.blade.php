@@ -1,11 +1,11 @@
 @extends('layouts.main')
-@section('title', 'List Admin')
+@section('title', 'Daftar Alumni')
 
 @section('content')
 <div class="bg-white rounded-xl shadow-md overflow-hidden p-6">
     <div class="flex justify-between items-center mb-4">
         <h2 class="text-2xl font-bold">Daftar Alumni</h2>
-        <a href="#" class="bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 rounded">
+        <a href="{{ route('alumni.create') }}" class="bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 rounded">
             Tambah Alumni
         </a>
     </div>
@@ -22,31 +22,34 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
+                @foreach($alumnis as $alumni)
                 <tr>
                     <td class="px-4 py-3">
-                        <img src="/assets/alumni-prestasi.jpg" alt="Foto Alumni" class="w-16 h-16 object-cover rounded-md" />
+                        <img src="{{ asset('storage/foto_alumni/' . $alumni->foto) }}" alt="Foto Alumni" class="w-16 h-16 object-cover rounded-md" />
                     </td>
-                    <td class="px-4 py-3 text-gray-800">Budi Santoso</td>
-                    <td class="px-4 py-3 text-gray-800">2024</td>
-                    <td class="px-4 py-3 text-gray-600">
-                        Lulus di Universitas Sumatera Utara, jurusan Teknik Informatika.
-                    </td>
+                    <td class="px-4 py-3 text-gray-800">{{ $alumni->nama }}</td>
+                    <td class="px-4 py-3 text-gray-800">{{ $alumni->angkatan }}</td>
+                    <td class="px-4 py-3 text-gray-600">{{ $alumni->keterangan }}</td>
                     <td class="px-4 py-3">
                         <div class="flex space-x-2">
-                            <a href="#" class="text-blue-500 hover:underline text-sm">Edit</a>
-                            <button class="text-red-500 hover:underline text-sm">Hapus</button>
+                            <a href="" class="text-blue-500 hover:underline text-sm">Edit</a>
+                            <form action="" method="POST" onsubmit="return confirm('Yakin ingin menghapus alumni ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-500 hover:underline text-sm">Hapus</button>
+                            </form>
                         </div>
                     </td>
                 </tr>
-                <!-- Tambahkan baris lainnya sesuai data -->
+                @endforeach
             </tbody>
         </table>
     </div>
 </div>
-
-</section>
 @endsection
 
 @push('script')
-
+<script>
+    // Tambahkan skrip jika diperlukan (misalnya, konfirmasi penghapusan)
+</script>
 @endpush

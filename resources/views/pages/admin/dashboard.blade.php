@@ -155,7 +155,7 @@
         data: {
             labels: ['Siswa', 'Guru'],
             datasets: [{
-                label: 'Jumlah',
+                label: '',
                 data: [{{ $siswa }}, {{ $guru }}],
                 backgroundColor: ['#6777ef', '#ffa426'],
                 borderWidth: 1,

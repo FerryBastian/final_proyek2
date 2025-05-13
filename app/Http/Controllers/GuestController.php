@@ -10,6 +10,7 @@ use App\Models\Aktivitas;
 use App\Models\PrestasiAkademik;
 use App\Models\PrestasiNonAkademik;
 use App\Models\Fasilitas;
+use App\Models\Alumni;
 
 
 class GuestController extends Controller
@@ -54,7 +55,7 @@ class GuestController extends Controller
     }
     public function alumni()
     {
-        // Anda dapat mengganti dengan tampilan yang sesuai
-        return view('pages.admin.guest.alumni.index');
+        $alumni =Alumni::all();
+        return view('pages.admin.guest.alumni.index', compact('alumni'));
     }
 }
