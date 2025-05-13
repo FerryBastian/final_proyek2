@@ -37,14 +37,30 @@ class HomeController extends Controller
 
     public function admin()
     {
+        // Menghitung jumlah entitas
         $siswa = Siswa::count();
         $guru = Guru::count();
         $kelas = Kelas::count();
         $mapel = Mapel::count();
-        $siswaBaru = Siswa::orderByDesc('id')->take(5)->orderBy('id')->first();
 
-        return view('pages.admin.dashboard', compact('siswa', 'guru', 'kelas', 'mapel', 'siswaBaru'));
+        // Mengambil data siswa dan guru dengan eager loading untuk relasi
+        $dataSiswa = Siswa::with('kelas')->select('id', 'nama', 'kelas_id', 'nis')->get();
+        $dataGuru = Guru::with('mapel')->select('id', 'nama', 'nip', 'mapel_id')->get();
+
+        return view('pages.admin.dashboard', compact(
+            'siswa',
+            'guru',
+            'kelas',
+            'mapel',
+            'dataSiswa',
+            'dataGuru'
+        ));
     }
+
+
+
+
+
 
     public function guru()
     {
