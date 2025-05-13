@@ -10,7 +10,7 @@
                         <p style="font-family: 'Times New Roman', Times, serif; font-weight:bold; font-size:20px ">SMAN
                                 1 PARMAKSIAN
                         </p>
-                </div> 
+                </div>
                 <div class="sidebar-brand sidebar-brand-sm">
                         <a href="#">{{ strtoupper(substr(config(''), 0, 2)) }}SMA</a>
                 </div>
@@ -86,8 +86,9 @@
                                         </li>
                                         <li><a class="dropdown-item"
                                                         href="{{ route('pages.guest.galeri.index') }}">G-Galeri</a></li>
-                                        {{-- <li><a class="dropdown-item"
-                                                        href="{{ route('pages.guest.index') }}">G-Alumni</a></li> --}}
+                                        <li><a class="dropdown-item"
+                                                        href="{{ route('pages.guest.alumni.index') }}">G-Alumni</a>
+                                        </li>
                                 </ul>
                         </li>
 
@@ -118,8 +119,8 @@
                         <li class="{{ request()->routeIs('galeri.*') ? 'active' : '' }}"><a class="nav-link"
                                         href="{{ route('guru.galeri') }}"><i class="fas fa-list"></i>
                                         <span>Galeri</span></a></li>
-                        <li class="{{ request()->routeIs('kuis.*') ? 'active' : '' }}"><a class="nav-link"
-                                        href=""><i class="fas fa-list"></i>
+                        <li class="{{ request()->routeIs('kuis.*') ? 'active' : '' }}"><a class="nav-link" href=""><i
+                                                class="fas fa-list"></i>
                                         <span>Kuis</span></a></li>
 
                         @elseif (Auth::check() && Auth::user()->roles == 'siswa')
@@ -138,8 +139,8 @@
                         <li class="{{ request()->routeIs('galeri.*') ? 'active' : '' }}"><a class="nav-link"
                                         href="{{ route('siswa.galeri') }}"><i class="fas fa-list"></i>
                                         <span>Galeri</span></a></li>
-                        <li class="{{ request()->routeIs('kuis.*') ? 'active' : '' }}"><a class="nav-link"
-                                        href=""><i class="fas fa-list"></i>
+                        <li class="{{ request()->routeIs('kuis.*') ? 'active' : '' }}"><a class="nav-link" href=""><i
+                                                class="fas fa-list"></i>
                                         <span>Kuis</span></a></li>
                         @endif
 

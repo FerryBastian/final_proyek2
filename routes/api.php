@@ -8,6 +8,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AktivitasController;
 use App\Http\Controllers\PrestasiAkademikController;
 use App\Http\Controllers\PrestasiNonAkademikController;
+use App\Http\Controllers\FasilitasController;
 use App\Models\PrestasiAkademik;
 use App\Models\PrestasiNonAkademik;
 
@@ -36,5 +37,5 @@ Route::get('/news', [NewsController::class, 'index']);
 Route::get('/about', [AboutController::class, 'apiGet']);
 Route::get('/prestasi', [PrestasiAkademikController::class, 'index']);
 Route::get('/prestasiNon', [PrestasiNonAkademikController::class, 'index']);
-
+Route::get('fasilitas', [FasilitasController::class, 'apiGet']);
 Route::get('/aktivitas', [AktivitasController::class, 'index']);

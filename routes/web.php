@@ -23,6 +23,7 @@ use App\Http\Controllers\FasilitasController;
 use App\Models\Aktivitas;
 use App\Http\Controllers\PrestasiAkademikController;
 use App\Http\Controllers\PrestasiNonAkademikController;
+use App\Http\Controllers\AlumniController;
 
 
 /*
@@ -118,7 +119,7 @@ Route::get('/guest/tentang', [GuestController::class, 'tentang'])->name('pages.g
 Route::get('/guest/galeri', [GuestController::class, 'galeri'])->name('pages.guest.galeri.index');
 Route::get('/guest/fasilitas', [GuestController::class, 'fasilitas'])->name('pages.guest.fasilitas.index');
 Route::get('/guest/contact', [GuestController::class, 'contact'])->name('pages.guest.contact.index');
-Route::get('/guest/alumni', [GuestController::class, 'alumni   '])->name('pages.guest.alumni.index');
+Route::get('/guest/alumni', [GuestController::class, 'alumni '])->name('pages.guest.alumni.index');
 
 Route::get('/guest/home/create', function () {
     return view('pages.admin.guest.home.createHero');
@@ -187,3 +188,7 @@ Route::resource('fasilitas', FasilitasController::class);
 Route::delete('/fasilitas/{id}', [FasilitasController::class, 'destroy'])->name('fasilitas.destroy');
 Route::get('/fasilitas/{id}/edit', [FasilitasController::class, 'edit'])->name('fasilitas.edit');
 Route::put('/fasilitas/{id}', [FasilitasController::class, 'update'])->name('fasilitas.update');
+
+
+ Route::get('/alumni', [AlumniController::class, 'index'])->name('pages.guest.alumni.index');
+

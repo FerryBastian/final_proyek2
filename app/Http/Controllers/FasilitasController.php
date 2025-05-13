@@ -12,7 +12,15 @@ class FasilitasController extends Controller
     public function index()
     {
         $fasilitas = Fasilitas::all();
+        // return response()->json($fasilitas);  // Kembalikan data dalam format JSON
+
         return view('pages.admin.guest.fasilitas.index', compact('fasilitas'));
+    }
+
+     public function apiGet()
+    {
+        $fasilitas = Fasilitas::all();
+        return response()->json($fasilitas);
     }
 
     public function create()
@@ -46,7 +54,4 @@ class FasilitasController extends Controller
         // Redirect kembali dengan pesan sukses
         return redirect()->route('fasilitas.index')->with('success', 'Fasilitas berhasil dihapus');
     }
-
-   
-    
 }

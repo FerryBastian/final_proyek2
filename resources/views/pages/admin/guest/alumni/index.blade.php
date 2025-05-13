@@ -2,7 +2,48 @@
 @section('title', 'List Admin')
 
 @section('content')
-<h1>Alumni</h1>
+<div class="bg-white rounded-xl shadow-md overflow-hidden p-6">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-bold">Daftar Alumni</h2>
+        <a href="#" class="bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 rounded">
+            Tambah Alumni
+        </a>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Foto</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Nama</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Angkatan</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Keterangan</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Aksi</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                <tr>
+                    <td class="px-4 py-3">
+                        <img src="/assets/alumni-prestasi.jpg" alt="Foto Alumni" class="w-16 h-16 object-cover rounded-md" />
+                    </td>
+                    <td class="px-4 py-3 text-gray-800">Budi Santoso</td>
+                    <td class="px-4 py-3 text-gray-800">2024</td>
+                    <td class="px-4 py-3 text-gray-600">
+                        Lulus di Universitas Sumatera Utara, jurusan Teknik Informatika.
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="flex space-x-2">
+                            <a href="#" class="text-blue-500 hover:underline text-sm">Edit</a>
+                            <button class="text-red-500 hover:underline text-sm">Hapus</button>
+                        </div>
+                    </td>
+                </tr>
+                <!-- Tambahkan baris lainnya sesuai data -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
 </section>
 @endsection
 
