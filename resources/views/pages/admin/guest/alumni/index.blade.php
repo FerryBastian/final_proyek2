@@ -32,8 +32,9 @@
                     <td class="px-4 py-3 text-gray-600">{{ $alumni->keterangan }}</td>
                     <td class="px-4 py-3">
                         <div class="flex space-x-2">
-                            <a href="" class="text-blue-500 hover:underline text-sm">Edit</a>
-                            <form action="" method="POST" onsubmit="return confirm('Yakin ingin menghapus alumni ini?')">
+                            <a href="{{ route('alumni.edit', $alumni->id) }}" class="text-blue-500 hover:underline text-sm">Edit</a>
+                            
+                            <form action="{{ route('alumni.destroy', $alumni->id) }}" method="POST" class="inline delete-form">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-red-500 hover:underline text-sm">Hapus</button>
@@ -49,7 +50,32 @@
 @endsection
 
 @push('script')
+<!-- SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-    // Tambahkan skrip jika diperlukan (misalnya, konfirmasi penghapusan)
+    document.addEventListener('DOMContentLoaded', function () {
+        const deleteForms = document.querySelectorAll('.delete-form');
+
+        deleteForms.forEach(form => {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                Swal.fire({
+                    title: 'Yakin ingin menghapus?',
+                    text: "Data tidak dapat dikembalikan!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#e3342f',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Ya, hapus!',
+                    cancelButtonText: 'Batal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    });
 </script>
 @endpush

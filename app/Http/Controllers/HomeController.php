@@ -7,8 +7,10 @@ use App\Models\Jadwal;
 use App\Models\Kelas;
 use App\Models\Mapel;
 use App\Models\Materi;
+use App\Models\Message;
 use App\Models\Siswa;
 use App\Models\Tugas;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -47,20 +49,28 @@ class HomeController extends Controller
         $dataSiswa = Siswa::with('kelas')->select('id', 'nama', 'kelas_id', 'nis')->get();
         $dataGuru = Guru::with('mapel')->select('id', 'nama', 'nip', 'mapel_id')->get();
 
+        // Messaging data
+        $user = Auth::user();
+        $messages = Message::where(function ($query) use ($user) {
+            $query->where('sender_id', $user->id)->orWhere('receiver_id', $user->id);
+        })->with(['sender', 'receiver'])->get();
+        $users = User::where('roles', '!=', $user->roles)->get();
+
+        $users = User::where('roles', '!=', $user->roles)
+            ->whereIn('roles', ['guru', 'siswa'])
+            ->get();
+
         return view('pages.admin.dashboard', compact(
             'siswa',
             'guru',
             'kelas',
             'mapel',
             'dataSiswa',
-            'dataGuru'
+            'dataGuru',
+            'messages',
+            'users'
         ));
     }
-
-
-
-
-
 
     public function guru()
     {
@@ -70,7 +80,18 @@ class HomeController extends Controller
         $tugas = Tugas::where('guru_id', $guru->id)->count();
         $hari = Carbon::now()->locale('id')->isoFormat('dddd');
 
-        return view('pages.guru.dashboard', compact('guru', 'materi', 'jadwal', 'hari', 'tugas'));
+        // Messaging data
+        $user = Auth::user();
+        $messages = Message::where(function ($query) use ($user) {
+            $query->where('sender_id', $user->id)->orWhere('receiver_id', $user->id);
+        })->with(['sender', 'receiver'])->get();
+        $users = User::where('roles', '!=', $user->roles)->get();
+
+        $users = User::where('roles', '!=', 'admin')
+            ->whereIn('roles', ['guru', 'siswa'])
+            ->get();
+
+        return view('pages.guru.dashboard', compact('guru', 'materi', 'jadwal', 'hari', 'tugas', 'messages', 'users'));
     }
 
     public function siswa()
@@ -81,6 +102,76 @@ class HomeController extends Controller
         $tugas = Tugas::where('kelas_id', $kelas->id)->limit(3)->get();
         $jadwal = Jadwal::where('kelas_id', $kelas->id)->get();
         $hari = Carbon::now()->locale('id')->isoFormat('dddd');
-        return view('pages.siswa.dashboard', compact('materi', 'siswa', 'kelas', 'tugas', 'jadwal', 'hari'));
+
+        // Messaging data
+        $user = Auth::user();
+        $messages = Message::where(function ($query) use ($user) {
+            $query->where('sender_id', $user->id)->orWhere('receiver_id', $user->id);
+        })->with(['sender', 'receiver'])->get();
+        $users = User::where('roles', '!=', $user->roles)->get();
+
+        $users = User::where('roles', '!=', 'admin')
+            ->whereIn('roles', ['guru', 'siswa'])
+            ->get();
+
+        return view('pages.siswa.dashboard', compact('materi', 'siswa', 'kelas', 'tugas', 'jadwal', 'hari', 'messages', 'users'));
     }
+
+    public function store(Request $request)
+    {
+        $user = Auth::user();
+        $request->validate([
+            'receiver_id' => 'required|exists:users,id',
+            'message' => 'required|string',
+        ]);
+
+        // Validate role restrictions
+        $receiver = User::findOrFail($request->receiver_id);
+        if ($user->roles === 'admin') {
+            // Admin can message guru and siswa
+            if (!in_array($receiver->roles, ['guru', 'siswa'])) {
+                return redirect()->back()->with('error', 'You can only send messages to guru or siswa.');
+            }
+        } else {
+            // Guru and siswa can message guru and siswa, but not admin
+            if ($receiver->roles === 'admin') {
+                return redirect()->back()->with('error', 'You cannot send messages to admin.');
+            }
+        }
+
+        Message::create([
+            'sender_id' => Auth::id(),
+            'receiver_id' => $request->receiver_id,
+            'message' => $request->message,
+        ]);
+
+        // Include the receiver's name in the success message
+        return redirect()->back()->with('success', 'Message sent to ' . $receiver->name . '!');
+    }
+
+    public function delete($id)
+    {
+        $message = Message::findOrFail($id);
+
+        // Ensure the authenticated user is the sender
+        if ($message->sender_id !== Auth::id()) {
+            return redirect()->back()->with('error', 'You can only delete your own messages.');
+        }
+
+        $receiverName = $message->receiver->name; // Store receiver name before deletion
+        $message->delete();
+
+        return redirect()->back()->with('success', 'Message to ' . $receiverName . ' deleted successfully!');
+    }
+
+    public function markAsRead(Request $request)
+{
+    $user = Auth::user();
+    Message::where('receiver_id', $user->id)
+           ->whereNull('read_at')
+           ->update(['read_at' => Carbon::now()]);
+
+    return response()->json(['success' => true]);
+}
+
 }

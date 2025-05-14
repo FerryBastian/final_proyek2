@@ -43,6 +43,39 @@ class FasilitasController extends Controller
         Fasilitas::create($validated);
         return redirect()->route('fasilitas.index')->with('success', 'Fasilitas berhasil ditambahkan');
     }
+
+    public function edit($id)
+{
+    $fasilitas = Fasilitas::findOrFail($id);
+    return view('pages.admin.guest.fasilitas.edit', compact('fasilitas'));
+}
+
+public function update(Request $request, $id)
+{
+    $validated = $request->validate([
+        'nama' => 'required|string|max:255',
+        'deskripsi' => 'required|string',
+        'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
+    ]);
+
+    $fasilitas = Fasilitas::findOrFail($id);
+
+    if ($request->hasFile('foto')) {
+        // Hapus foto lama jika perlu (opsional)
+        if ($fasilitas->foto && \Storage::disk('public')->exists($fasilitas->foto)) {
+            \Storage::disk('public')->delete($fasilitas->foto);
+        }
+
+        // Simpan foto baru
+        $validated['foto'] = $request->file('foto')->store('fasilitas', 'public');
+    }
+
+    $fasilitas->update($validated);
+
+    return redirect()->route('fasilitas.index')->with('success', 'Fasilitas berhasil diperbarui');
+}
+
+
     public function destroy($id)
     {
         // Cari fasilitas berdasarkan ID

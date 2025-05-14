@@ -24,6 +24,9 @@ use App\Models\Aktivitas;
 use App\Http\Controllers\PrestasiAkademikController;
 use App\Http\Controllers\PrestasiNonAkademikController;
 use App\Http\Controllers\AlumniController;
+use App\Http\Controllers\MessageController;
+use App\Http\Controllers\QuizController;
+
 
 
 /*
@@ -86,6 +89,8 @@ Route::group(['middleware' => ['auth', 'checkRole:guru']], function () {
     Route::get('/pengumuman.download/{id}', [PengumumanController::class, 'downloadPengumuman'])->name('guru.pengumuman.download');
     Route::get('/guru/galeri', [GaleriController::class, 'guru'])->name('guru.galeri');
     Route::get('/galeri.download/{id}', [GaleriController::class, 'downloadGaleri'])->name('guru.galeri.download');
+    Route::get('/guru/kuis', [QuizController::class, 'index'])->name('guru.kuis');
+    Route::get('/guru/Createkuis', [QuizController::class, 'create'])->name('quis.create');
 });
 Route::group(['middleware' => ['auth', 'checkRole:siswa']], function () {
     Route::get('/siswa/dashboard', [HomeController::class, 'siswa'])->name('siswa.dashboard');
@@ -98,6 +103,7 @@ Route::group(['middleware' => ['auth', 'checkRole:siswa']], function () {
     Route::get('/pengumuman-download/{id}', [PengumumanController::class, 'downloadPengumuman'])->name('siswa.pengumuman.download');
     Route::get('/siswa/galeri', [GaleriController::class, 'siswa'])->name('siswa.galeri');
     Route::get('/galeri-download/{id}', [GaleriController::class, 'downloadGaleri'])->name('siswa.galeri.download');
+    Route::middleware(['auth', 'checkRole:siswa'])->get('/siswa/quiz', [QuizController::class, 'siswa'])->name('siswa.quiz');
 });
 
 Route::group(['middleware' => ['auth', 'checkRole:admin']], function () {
@@ -113,6 +119,11 @@ Route::group(['middleware' => ['auth', 'checkRole:admin']], function () {
     Route::resource('galeri', GaleriController::class);
     Route::resource('aktivitas', AktivitasController::class);
 });
+
+Route::post('/message/send', [HomeController::class, 'store'])->name('message.send');
+Route::delete('/message/{id}', [HomeController::class, 'delete'])->name('message.delete');
+Route::post('/message/mark-as-read', [App\Http\Controllers\HomeController::class, 'markAsRead'])->name('message.markAsRead');
+
 // Menambahkan route untuk guest
 Route::get('/guest/home', [GuestController::class, 'home'])->name('pages.guest.home.index');
 Route::get('/guest/tentang', [GuestController::class, 'tentang'])->name('pages.guest.tentang.index');
@@ -193,3 +204,18 @@ Route::put('/fasilitas/{id}', [FasilitasController::class, 'update'])->name('fas
 Route::get('/alumni', [AlumniController::class, 'index'])->name('pages.guest.alumni.index');
 Route::get('/alumni/create', [AlumniController::class, 'create'])->name('alumni.create');
 Route::post('/alumni', [AlumniController::class, 'store'])->name('alumni.store');
+Route::get('/alumni/{id}/edit', [AlumniController::class, 'edit'])->name('alumni.edit');
+Route::put('/alumni/{id}', [AlumniController::class, 'update'])->name('alumni.update');
+Route::delete('/alumni/{id}', [AlumniController::class, 'destroy'])->name('alumni.destroy');
+
+Route::get('/{role}/dashboard', [MessageController::class, 'index'])->name('dashboard');
+Route::post('/message/send', [MessageController::class, 'store'])->name('message.send');
+
+Route::post('/quiz/store', [QuizController::class, 'store'])->name('quiz.store');
+Route::get('/guru/kuis', [QuizController::class, 'index'])->name('pages.guru.kuis.index');
+
+Route::get('/siswa', [QuizController::class, 'index'])->name('pages.siswa.kuis.index');
+
+Route::get('/siswa/quiz', [QuizController::class, 'siswa'])->name('siswa.quiz');
+
+Route::get('/siswa', [SiswaController::class, 'index'])->name('siswa.index');
