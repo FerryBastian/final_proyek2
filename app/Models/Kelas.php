@@ -15,4 +15,9 @@ class Kelas extends Model
     {
         return $this->belongsTo(Guru::class, 'guru_id');
     }
+
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'kelas_user', 'kelas_id', 'user_id');
+    }
 }

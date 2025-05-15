@@ -97,6 +97,16 @@ class HomeController extends Controller
     public function siswa()
     {
         $siswa = Siswa::where('nis', Auth::user()->nis)->first();
+
+        // Check if student record exists
+        if (!$siswa) {
+            // Option 1: Redirect with an error message
+            return redirect()->route('login')->with('error', 'Student record not found. Please contact administrator.');
+
+            // Option 2: Show a custom error page
+            // return view('errors.student-not-found');
+        }
+
         $kelas = Kelas::findOrFail($siswa->kelas_id);
         $materi = Materi::where('kelas_id', $kelas->id)->limit(3)->get();
         $tugas = Tugas::where('kelas_id', $kelas->id)->limit(3)->get();
@@ -108,13 +118,12 @@ class HomeController extends Controller
         $messages = Message::where(function ($query) use ($user) {
             $query->where('sender_id', $user->id)->orWhere('receiver_id', $user->id);
         })->with(['sender', 'receiver'])->get();
-        $users = User::where('roles', '!=', $user->roles)->get();
 
         $users = User::where('roles', '!=', 'admin')
             ->whereIn('roles', ['guru', 'siswa'])
             ->get();
 
-        return view('pages.siswa.dashboard', compact('materi', 'siswa', 'kelas', 'tugas', 'jadwal', 'hari', 'messages', 'users'));
+        return view('pages.siswa.dashboard', compact('siswa', 'kelas', 'materi', 'jadwal', 'hari', 'tugas', 'messages', 'users'));
     }
 
     public function store(Request $request)
@@ -165,13 +174,13 @@ class HomeController extends Controller
     }
 
     public function markAsRead(Request $request)
-{
-    $user = Auth::user();
-    Message::where('receiver_id', $user->id)
-           ->whereNull('read_at')
-           ->update(['read_at' => Carbon::now()]);
+    {
+        $user = Auth::user();
+        Message::where('receiver_id', $user->id)
+            ->whereNull('read_at')
+            ->update(['read_at' => Carbon::now()]);
 
-    return response()->json(['success' => true]);
-}
+        return response()->json(['success' => true]);
+    }
 
 }

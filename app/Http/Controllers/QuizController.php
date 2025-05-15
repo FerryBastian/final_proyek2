@@ -45,7 +45,6 @@ class QuizController extends Controller
 
     public function store(Request $request)
     {
-        // Validasi input
         $request->validate([
             'quiz_title' => 'required|string|max:255',
             'quiz_description' => 'required|string',
@@ -57,18 +56,62 @@ class QuizController extends Controller
             'questions.*.answer' => 'required|string|in:A,B,C,D',
         ]);
 
-        // Menyimpan data kuis
         $quiz = Quiz::create($request->only(['quiz_title', 'quiz_description', 'quiz_duration', 'show_answers', 'target_class']));
 
-        // Menyimpan soal-soal
         foreach ($request->input('questions') as $questionData) {
+            $options = [
+                'A' => $questionData['options'][0],
+                'B' => $questionData['options'][1],
+                'C' => $questionData['options'][2],
+                'D' => $questionData['options'][3],
+            ];
             $quiz->questions()->create([
                 'question' => $questionData['question'],
-                'options' => $questionData['options'],
+                'options' => $options,
                 'answer' => $questionData['answer'],
             ]);
         }
 
-        return redirect()->route('pages.siswa.kuis.index')->with('success', 'Kuis berhasil dibuat!');
+        return redirect()->route('pages.guru.kuis.index')->with('success', 'Kuis berhasil dibuat!');
+    }
+
+    public function kerjakan($id)
+    {
+        $quiz = Quiz::with('questions')->findOrFail($id);
+
+        return view('pages.siswa.kuis.kerjakan', compact('quiz'));
+    }
+
+    public function submit(Request $request, $quiz)
+    {
+        try {
+            $quiz = Quiz::with('questions')->findOrFail($quiz);
+
+            $request->validate([
+                'answers' => 'required|array',
+                'answers.*' => 'nullable|string|in:A,B,C,D'
+            ]);
+
+            $score = 0;
+            $total = $quiz->questions->count();
+
+            foreach ($quiz->questions as $question) {
+                if (
+                    isset($request->answers[$question->id]) &&
+                    $request->answers[$question->id] === $question->answer
+                ) {
+                    $score++;
+                }
+            }
+
+            return view('pages.siswa.kuis.hasil', [
+                'quiz' => $quiz,
+                'score' => $score,
+                'total' => $total,
+                'answers' => $request->answers  
+            ]);
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Terjadi kesalahan saat memproses kuis: ' . $e->getMessage());
+        }
     }
 }
