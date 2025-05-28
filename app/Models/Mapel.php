@@ -15,4 +15,9 @@ class Mapel extends Model
     {
         return $this->belongsTo(Jurusan::class);
     }
+
+    public function guru()
+{
+    return $this->belongsTo(Guru::class, 'guru_id');
+}
 }

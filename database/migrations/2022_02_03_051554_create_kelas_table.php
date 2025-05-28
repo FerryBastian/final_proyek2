@@ -17,7 +17,7 @@ class CreateKelasTable extends Migration
             $table->id();
             $table->string('nama_kelas');
             $table->bigInteger('jurusan_id')->unsigned();
-            $table->bigInteger('guru_id')->unsigned();
+            $table->bigInteger('guru_id')->unsigned()->unique(); // 👈 tambahkan unique()
             $table->timestamps();
 
             // Relation Tables

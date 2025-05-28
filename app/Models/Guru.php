@@ -14,4 +14,9 @@ class Guru extends Model
     public function mapel() {
         return $this->belongsTo(Mapel::class, 'mapel_id');
     }
+
+    public function kelas()
+    {
+        return $this->hasOne(Kelas::class, 'guru_id');
+    }
 }

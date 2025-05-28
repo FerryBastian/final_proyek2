@@ -29,11 +29,18 @@ class NewsController extends Controller
             'photo' => 'required|image|mimes:jpeg,png,jpg|max:2048',
             'title' => 'required|string|max:255',
             'description' => 'required|string|max:1000',
+            'file' => 'nullable|mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,zip|max:5120',
             'date' => 'required|date',
         ]);
 
         // Upload foto
         $photoPath = $request->file('photo')->store('public/news');
+
+        // Upload file jika ada
+        $filePath = null;
+        if ($request->hasFile('file')) {
+            $filePath = $request->file('file')->store('public/files');
+        }
 
         // Simpan data ke database
         News::create([
@@ -41,8 +48,9 @@ class NewsController extends Controller
             'description' => $request->description,
             'date' => $request->date,
             'photo' => $photoPath,
+            'file' => $filePath,
         ]);
-        return redirect('/guest/home')->with('success', 'Berita berhasil ditambahkan!');
 
+        return redirect('/guest/home')->with('success', 'Berita berhasil ditambahkan!');
     }
 }

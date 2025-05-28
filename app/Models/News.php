@@ -9,5 +9,5 @@ class News extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'description', 'date', 'photo'];
+    protected $fillable = ['title', 'description', 'date', 'file', 'photo'];
 }

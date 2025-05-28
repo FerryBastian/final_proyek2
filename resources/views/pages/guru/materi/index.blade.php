@@ -9,7 +9,8 @@
                 <div class="card">
                     <div class="card-header d-flex justify-content-between">
                         <h4>List Materi</h4>
-                        <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"><i class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Materi</button>
+                        <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"><i
+                                class="nav-icon fas fa-folder-plus"></i>&nbsp; Tambah Materi</button>
                     </div>
                     <div class="card-body">
                         @if ($message = Session::get('success'))
@@ -52,11 +53,15 @@
                                         <td>{{ $data->kelas->nama_kelas }}</td>
                                         <td>
                                             <div class="d-flex">
-                                                <a href="{{ route('materi.edit', Crypt::encrypt($data->id)) }}" class="btn btn-success btn-sm"><i class="nav-icon fas fa-edit"></i> &nbsp; Edit</a>
+                                                <a href="{{ route('materi.edit', Crypt::encrypt($data->id)) }}"
+                                                    class="btn btn-success btn-sm"><i class="nav-icon fas fa-edit"></i>
+                                                    &nbsp; Edit</a>
                                                 <form method="POST" action="{{ route('materi.destroy', $data->id) }}">
                                                     @csrf
                                                     @method('delete')
-                                                    <button class="btn btn-danger btn-sm show_confirm" data-toggle="tooltip" title='Delete' style="margin-left: 8px"><i class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
+                                                    <button class="btn btn-danger btn-sm show_confirm"
+                                                        data-toggle="tooltip" title='Delete' style="margin-left: 8px"><i
+                                                            class="nav-icon fas fa-trash-alt"></i> &nbsp; Hapus</button>
                                                 </form>
                                             </div>
                                         </td>
@@ -96,26 +101,38 @@
                                         @endif
                                         <div class="form-group">
                                             <label for="kelas_id">Kelas</label>
-                                            <select id="kelas_id" name="kelas_id" class="select2 form-control @error('kelas_id') is-invalid @enderror">
+                                            @if ($jadwal->isEmpty())
+                                            <p>Tidak ada kelas yang tersedia untuk guru ini.</p>
+                                            @else
+                                            <select id="kelas_id" name="kelas_id"
+                                                class="select2 form-control @error('kelas_id') is-invalid @enderror">
                                                 <option value="">-- Pilih Kelas --</option>
-                                                @foreach ($jadwal as $data )
-                                                <option value="{{ $data->kelas_id }}">{{ $data->kelas->nama_kelas }}</option>
+                                                @foreach ($jadwal as $data)
+                                                <option value="{{ $data->kelas_id }}">{{ $data->kelas->nama_kelas }}
+                                                </option>
                                                 @endforeach
                                             </select>
+                                            @endif
                                         </div>
                                         <div class="form-group">
                                             <label for="judul">Judul</label>
-                                            <input type="text" id="judul" name="judul" class="form-control @error('judul') is-invalid @enderror" placeholder="{{ __('Judul materi') }}">
+                                            <input type="text" id="judul" name="judul"
+                                                class="form-control @error('judul') is-invalid @enderror"
+                                                placeholder="{{ __('Judul materi') }}">
                                         </div>
                                         <div class="form-group">
                                             <label for="deskripsi">Deskripsi</label>
-                                            <textarea id="deskripsi" name="deskripsi" class="form-control @error('deskripsi') is-invalid @enderror" placeholder="{{ __('deskripsi') }}"></textarea>
+                                            <textarea id="deskripsi" name="deskripsi"
+                                                class="form-control @error('deskripsi') is-invalid @enderror"
+                                                placeholder="{{ __('deskripsi') }}"></textarea>
                                         </div>
                                         <div class="form-group">
                                             <label for="file">File Materi</label>
                                             <div class="input-group">
                                                 <div class="custom-file">
-                                                    <input id="file" type="file" name="file" class="form-control @error('file') is-invalid @enderror" id="file">
+                                                    <input id="file" type="file" name="file"
+                                                        class="form-control @error('file') is-invalid @enderror"
+                                                        id="file">
                                                     <label class="custom-file-label" for="file">Pilih file</label>
                                                 </div>
                                             </div>

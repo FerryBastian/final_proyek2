@@ -18,6 +18,7 @@ return new class extends Migration
             $table->biginteger('user_id')->unsigned()->nullable();
             $table->date('date');
             $table->string('photo');
+            $table->string('file')->nullable();
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

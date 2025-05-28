@@ -22,10 +22,10 @@ class MateriController extends Controller
      */
     public function index()
     {
-        $guru = Guru::where('user_id', Auth::user()->id)->first();
-        $materi = Materi::where('guru_id', $guru->id)->get();
-        $jadwal = Jadwal::where('mapel_id', $guru->mapel_id)->get();
-        return view('pages.guru.materi.index', compact('materi', 'jadwal', 'guru'));
+        $guruId = auth()->user()->id; // Ambil ID guru yang sedang login
+        $jadwal = Jadwal::where('guru_id', $guruId)->get(); // Filter jadwal berdasarkan guru
+        $materi = Materi::all(); // Ambil semua materi (sesuaikan jika perlu filter)
+        return view('materi.index', compact('jadwal', 'materi'));
     }
 
     /**
